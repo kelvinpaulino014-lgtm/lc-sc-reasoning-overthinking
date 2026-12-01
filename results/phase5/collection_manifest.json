@@ -1,0 +1,35 @@
+{
+  "protocol": {
+    "schema": "phase5-real-v1",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "dtype": "float16",
+    "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "inputs_sha256": "276310a199616dd7d8ac88d6256a851ef6efe95add6efa2cf05dc08f500f0187",
+    "generation": {
+      "max_new_tokens": 384,
+      "do_sample": true,
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "repetition_penalty": 1.1
+    },
+    "prompt": "You are a precise math assistant. Solve the problem step by step and put your final answer inside \\boxed{}.",
+    "batch_layout": [
+      2,
+      2
+    ],
+    "seed_definition": "uint64 big-endian of SHA256('phase5-real-v1|dataset|question_id|batch_size|batch_idx')[:8]",
+    "score_definition": "entropy in nats and sampled log probability after generation processors and warpers",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "transformers": "4.48.3",
+    "python": "3.10.11",
+    "generation_code_sha256": "f989674d70b3ae8805f305924525c034831b4ab66559595904fe1d73c5e7156b"
+  },
+  "created_utc": "2026-12-01T00:15:29.040516+00:00",
+  "platform": "Windows-10-10.0.22631-SP0",
+  "collector_code_sha256": "4141b39cb2f3566f2fe2487d4f8f708d6abcb1082bc501ced93aff76ec354b0b",
+  "deadline": "2026-12-01T05:12:04-03:00",
+  "git_head": "01307ec22d48a60b0f4ed33789528033ae65287f"
+}

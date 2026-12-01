@@ -1,0 +1,12 @@
+{
+  "created": "2026-11-30T22:17:12.483268-03:00",
+  "remaining_s": 24892,
+  "dev_mean_s": 22.995309609999957,
+  "prior_online_s_per_question": 80,
+  "forecast_online_s_per_question": 81.39932605309718,
+  "forecast_full_replay_s": 9198.123843999983,
+  "n_online_per_dataset": 48,
+  "holdout_deadline": "2026-12-01T02:46:50-03:00",
+  "online_deadline": "2026-12-01T05:05:04-03:00",
+  "decision_inputs": "only development generation durations and elapsed time"
+}

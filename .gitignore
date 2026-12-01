@@ -11,6 +11,8 @@ __pycache__/
 # Temporary files & logs
 *.log
 *.tmp
+*.lock
+results/phase5/deps/
 drive_folders.json
 upload_to_drive.py
 

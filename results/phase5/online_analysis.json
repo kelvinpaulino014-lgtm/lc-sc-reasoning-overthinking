@@ -1,0 +1,768 @@
+{
+  "dataset": {
+    "gsm8k": {
+      "consensus2": {
+        "n": 48,
+        "correct": 35,
+        "accuracy_pct": 72.91666666666666,
+        "accuracy_pct_95": [
+          60.416666666666664,
+          85.41666666666666
+        ],
+        "tokens_mean": 888.1666666666666,
+        "second_batch_rate": 0.4791666666666667,
+        "no_answer": 2,
+        "latency_mean_s": 17.613454933333134,
+        "latency_p50_s": 14.005520549999346,
+        "latency_p95_s": 28.521007930002813,
+        "controller_mean_s": 9.986458280764055e-05,
+        "peak_allocated_MiB": 3004.80810546875,
+        "paired": {
+          "consensus2": {
+            "delta_accuracy_pp": 0.0,
+            "paired_95_accuracy_pp": [
+              0.0,
+              0.0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "lost_upper97_5_pct": 7.39727853472802,
+            "latency_ratio": 1.0,
+            "paired_95_latency_ratio": [
+              1.0,
+              1.0
+            ],
+            "token_ratio": 1.0,
+            "paired_95_token_ratio": [
+              1.0,
+              1.0
+            ]
+          },
+          "sc4_2x2": {
+            "delta_accuracy_pp": 0.0,
+            "paired_95_accuracy_pp": [
+              0.0,
+              0.0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "lost_upper97_5_pct": 7.39727853472802,
+            "latency_ratio": 0.739612501316198,
+            "paired_95_latency_ratio": [
+              0.6675125913165358,
+              0.8124701782684274
+            ],
+            "token_ratio": 0.7350978532632123,
+            "paired_95_token_ratio": [
+              0.6597119681745944,
+              0.8110760554498652
+            ]
+          },
+          "sc4_4x1": {
+            "delta_accuracy_pp": -6.25,
+            "paired_95_accuracy_pp": [
+              -16.666666666666664,
+              4.166666666666666
+            ],
+            "gained": 2,
+            "lost": 5,
+            "lost_upper97_5_pct": 22.657766128376373,
+            "latency_ratio": 1.3670444552385257,
+            "paired_95_latency_ratio": [
+              1.216768978334186,
+              1.522611043131239
+            ],
+            "token_ratio": 0.7435338437658057,
+            "paired_95_token_ratio": [
+              0.6619470185908071,
+              0.8259517465675873
+            ]
+          }
+        }
+      },
+      "sc4_2x2": {
+        "n": 48,
+        "correct": 35,
+        "accuracy_pct": 72.91666666666666,
+        "accuracy_pct_95": [
+          60.416666666666664,
+          85.41666666666666
+        ],
+        "tokens_mean": 1208.2291666666667,
+        "second_batch_rate": 1.0,
+        "no_answer": 2,
+        "latency_mean_s": 23.81443648125014,
+        "latency_p50_s": 24.446308949995,
+        "latency_p95_s": 28.998925810002763,
+        "controller_mean_s": 0.0,
+        "peak_allocated_MiB": 3004.80810546875,
+        "paired": {
+          "consensus2": {
+            "delta_accuracy_pp": 0.0,
+            "paired_95_accuracy_pp": [
+              0.0,
+              0.0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "lost_upper97_5_pct": 7.39727853472802,
+            "latency_ratio": 1.3520593529996074,
+            "paired_95_latency_ratio": [
+              1.2308144061760082,
+              1.4980990816043134
+            ],
+            "token_ratio": 1.360363107524864,
+            "paired_95_token_ratio": [
+              1.2329299990060407,
+              1.5158130350106624
+            ]
+          },
+          "sc4_2x2": {
+            "delta_accuracy_pp": 0.0,
+            "paired_95_accuracy_pp": [
+              0.0,
+              0.0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "lost_upper97_5_pct": 7.39727853472802,
+            "latency_ratio": 1.0,
+            "paired_95_latency_ratio": [
+              1.0,
+              1.0
+            ],
+            "token_ratio": 1.0,
+            "paired_95_token_ratio": [
+              1.0,
+              1.0
+            ]
+          },
+          "sc4_4x1": {
+            "delta_accuracy_pp": -6.25,
+            "paired_95_accuracy_pp": [
+              -16.666666666666664,
+              4.166666666666666
+            ],
+            "gained": 2,
+            "lost": 5,
+            "lost_upper97_5_pct": 22.657766128376373,
+            "latency_ratio": 1.848325241671502,
+            "paired_95_latency_ratio": [
+              1.7955407554132203,
+              1.9003613707137672
+            ],
+            "token_ratio": 1.011476010255158,
+            "paired_95_token_ratio": [
+              0.985624180952908,
+              1.0382886689141049
+            ]
+          }
+        }
+      },
+      "sc4_4x1": {
+        "n": 48,
+        "correct": 38,
+        "accuracy_pct": 79.16666666666666,
+        "accuracy_pct_95": [
+          66.66666666666666,
+          89.58333333333334
+        ],
+        "tokens_mean": 1194.5208333333333,
+        "second_batch_rate": 0.0,
+        "no_answer": 2,
+        "latency_mean_s": 12.884332229166526,
+        "latency_p50_s": 13.240588550001121,
+        "latency_p95_s": 15.314594684998154,
+        "controller_mean_s": 0.0,
+        "peak_allocated_MiB": 3088.47705078125,
+        "paired": {
+          "consensus2": {
+            "delta_accuracy_pp": 6.25,
+            "paired_95_accuracy_pp": [
+              -4.166666666666666,
+              16.666666666666664
+            ],
+            "gained": 5,
+            "lost": 2,
+            "lost_upper97_5_pct": 14.254097320137744,
+            "latency_ratio": 0.7315051066320424,
+            "paired_95_latency_ratio": [
+              0.6567665488504488,
+              0.8218486978093272
+            ],
+            "token_ratio": 1.3449286920623007,
+            "paired_95_token_ratio": [
+              1.2107244817993366,
+              1.5106949246419104
+            ]
+          },
+          "sc4_2x2": {
+            "delta_accuracy_pp": 6.25,
+            "paired_95_accuracy_pp": [
+              -4.166666666666666,
+              16.666666666666664
+            ],
+            "gained": 5,
+            "lost": 2,
+            "lost_upper97_5_pct": 14.254097320137744,
+            "latency_ratio": 0.541030321641697,
+            "paired_95_latency_ratio": [
+              0.526215705818351,
+              0.5569352836943992
+            ],
+            "token_ratio": 0.9886541943270971,
+            "paired_95_token_ratio": [
+              0.9631232916040164,
+              1.0145854975201924
+            ]
+          },
+          "sc4_4x1": {
+            "delta_accuracy_pp": 0.0,
+            "paired_95_accuracy_pp": [
+              0.0,
+              0.0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "lost_upper97_5_pct": 7.39727853472802,
+            "latency_ratio": 1.0,
+            "paired_95_latency_ratio": [
+              1.0,
+              1.0
+            ],
+            "token_ratio": 1.0,
+            "paired_95_token_ratio": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "selected": {
+        "n": 48,
+        "correct": 36,
+        "accuracy_pct": 75.0,
+        "accuracy_pct_95": [
+          62.5,
+          87.5
+        ],
+        "tokens_mean": 761.3958333333334,
+        "second_batch_rate": 0.2708333333333333,
+        "no_answer": 2,
+        "latency_mean_s": 15.208642983332842,
+        "latency_p50_s": 12.534724249999272,
+        "latency_p95_s": 28.30131388500158,
+        "controller_mean_s": 9.930416566324614e-05,
+        "peak_allocated_MiB": 3004.80810546875,
+        "paired": {
+          "consensus2": {
+            "delta_accuracy_pp": 2.083333333333333,
+            "paired_95_accuracy_pp": [
+              0.0,
+              6.25
+            ],
+            "gained": 1,
+            "lost": 0,
+            "lost_upper97_5_pct": 7.39727853472802,
+            "latency_ratio": 0.8634673345404126,
+            "paired_95_latency_ratio": [
+              0.7952571430715668,
+              0.9338695804961978
+            ],
+            "token_ratio": 0.8572668418089698,
+            "paired_95_token_ratio": [
+              0.7846458520904881,
+              0.9309918214957098
+            ]
+          },
+          "sc4_2x2": {
+            "delta_accuracy_pp": 2.083333333333333,
+            "paired_95_accuracy_pp": [
+              0.0,
+              6.25
+            ],
+            "gained": 1,
+            "lost": 0,
+            "lost_upper97_5_pct": 7.39727853472802,
+            "latency_ratio": 0.6386312351042649,
+            "paired_95_latency_ratio": [
+              0.5759643280061871,
+              0.7063374585356981
+            ],
+            "token_ratio": 0.6301750150875075,
+            "paired_95_token_ratio": [
+              0.5648309433118078,
+              0.7007727145169423
+            ]
+          },
+          "sc4_4x1": {
+            "delta_accuracy_pp": -4.166666666666666,
+            "paired_95_accuracy_pp": [
+              -14.583333333333334,
+              6.25
+            ],
+            "gained": 2,
+            "lost": 4,
+            "lost_upper97_5_pct": 19.98280141993809,
+            "latency_ratio": 1.1803982319630602,
+            "paired_95_latency_ratio": [
+              1.0567785821075368,
+              1.3163825961206856
+            ],
+            "token_ratio": 0.6374069100231962,
+            "paired_95_token_ratio": [
+              0.5681719089694318,
+              0.7131373181737074
+            ]
+          }
+        }
+      }
+    },
+    "math": {
+      "consensus2": {
+        "n": 48,
+        "correct": 14,
+        "accuracy_pct": 29.166666666666668,
+        "accuracy_pct_95": [
+          16.666666666666664,
+          41.66666666666667
+        ],
+        "tokens_mean": 1356.2083333333333,
+        "second_batch_rate": 0.8958333333333334,
+        "no_answer": 27,
+        "latency_mean_s": 25.97535795833346,
+        "latency_p50_s": 27.341156149996095,
+        "latency_p95_s": 30.691572049999742,
+        "controller_mean_s": 5.6295833019248676e-05,
+        "peak_allocated_MiB": 3038.99072265625,
+        "paired": {
+          "consensus2": {
+            "delta_accuracy_pp": 0.0,
+            "paired_95_accuracy_pp": [
+              0.0,
+              0.0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "lost_upper97_5_pct": 7.39727853472802,
+            "latency_ratio": 1.0,
+            "paired_95_latency_ratio": [
+              1.0,
+              1.0
+            ],
+            "token_ratio": 1.0,
+            "paired_95_token_ratio": [
+              1.0,
+              1.0
+            ]
+          },
+          "sc4_2x2": {
+            "delta_accuracy_pp": 0.0,
+            "paired_95_accuracy_pp": [
+              0.0,
+              0.0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "lost_upper97_5_pct": 7.39727853472802,
+            "latency_ratio": 0.9578561337218766,
+            "paired_95_latency_ratio": [
+              0.9110897184128829,
+              0.9955459920973625
+            ],
+            "token_ratio": 0.9553425984355968,
+            "paired_95_token_ratio": [
+              0.9120081458883794,
+              0.9897821193605295
+            ]
+          },
+          "sc4_4x1": {
+            "delta_accuracy_pp": 6.25,
+            "paired_95_accuracy_pp": [
+              -2.083333333333333,
+              14.583333333333334
+            ],
+            "gained": 4,
+            "lost": 1,
+            "lost_upper97_5_pct": 11.069616059315223,
+            "latency_ratio": 1.8504862500666455,
+            "paired_95_latency_ratio": [
+              1.754137077060738,
+              1.9354110508789621
+            ],
+            "token_ratio": 0.986213792267604,
+            "paired_95_token_ratio": [
+              0.946253531688286,
+              1.0200319058287648
+            ]
+          }
+        }
+      },
+      "sc4_2x2": {
+        "n": 48,
+        "correct": 14,
+        "accuracy_pct": 29.166666666666668,
+        "accuracy_pct_95": [
+          16.666666666666664,
+          41.66666666666667
+        ],
+        "tokens_mean": 1419.6041666666667,
+        "second_batch_rate": 1.0,
+        "no_answer": 27,
+        "latency_mean_s": 27.118224797916962,
+        "latency_p50_s": 27.88633370000389,
+        "latency_p95_s": 30.196720475000255,
+        "controller_mean_s": 0.0,
+        "peak_allocated_MiB": 3038.99072265625,
+        "paired": {
+          "consensus2": {
+            "delta_accuracy_pp": 0.0,
+            "paired_95_accuracy_pp": [
+              0.0,
+              0.0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "lost_upper97_5_pct": 7.39727853472802,
+            "latency_ratio": 1.0439981170391088,
+            "paired_95_latency_ratio": [
+              1.004473934910868,
+              1.0975867470794471
+            ],
+            "token_ratio": 1.0467449076776552,
+            "paired_95_token_ratio": [
+              1.0103233635359232,
+              1.0964814345650655
+            ]
+          },
+          "sc4_2x2": {
+            "delta_accuracy_pp": 0.0,
+            "paired_95_accuracy_pp": [
+              0.0,
+              0.0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "lost_upper97_5_pct": 7.39727853472802,
+            "latency_ratio": 1.0,
+            "paired_95_latency_ratio": [
+              1.0,
+              1.0
+            ],
+            "token_ratio": 1.0,
+            "paired_95_token_ratio": [
+              1.0,
+              1.0
+            ]
+          },
+          "sc4_4x1": {
+            "delta_accuracy_pp": 6.25,
+            "paired_95_accuracy_pp": [
+              -2.083333333333333,
+              14.583333333333334
+            ],
+            "gained": 4,
+            "lost": 1,
+            "lost_upper97_5_pct": 11.069616059315223,
+            "latency_ratio": 1.9319041606763394,
+            "paired_95_latency_ratio": [
+              1.8878191195555025,
+              1.9832303172360115
+            ],
+            "token_ratio": 1.0323142649375834,
+            "paired_95_token_ratio": [
+              1.0127402566783075,
+              1.0554865375768092
+            ]
+          }
+        }
+      },
+      "sc4_4x1": {
+        "n": 48,
+        "correct": 11,
+        "accuracy_pct": 22.916666666666664,
+        "accuracy_pct_95": [
+          12.5,
+          35.41666666666667
+        ],
+        "tokens_mean": 1375.1666666666667,
+        "second_batch_rate": 0.0,
+        "no_answer": 23,
+        "latency_mean_s": 14.037044564582933,
+        "latency_p50_s": 14.315779249995103,
+        "latency_p95_s": 16.052739290004318,
+        "controller_mean_s": 0.0,
+        "peak_allocated_MiB": 3123.03857421875,
+        "paired": {
+          "consensus2": {
+            "delta_accuracy_pp": -6.25,
+            "paired_95_accuracy_pp": [
+              -14.583333333333334,
+              2.083333333333333
+            ],
+            "gained": 1,
+            "lost": 4,
+            "lost_upper97_5_pct": 19.98280141993809,
+            "latency_ratio": 0.5403985033468824,
+            "paired_95_latency_ratio": [
+              0.5166861063321458,
+              0.5700808751366752
+            ],
+            "token_ratio": 1.0139789240836892,
+            "paired_95_token_ratio": [
+              0.9803614909790265,
+              1.0567992264034785
+            ]
+          },
+          "sc4_2x2": {
+            "delta_accuracy_pp": -6.25,
+            "paired_95_accuracy_pp": [
+              -14.583333333333334,
+              2.083333333333333
+            ],
+            "gained": 1,
+            "lost": 4,
+            "lost_upper97_5_pct": 19.98280141993809,
+            "latency_ratio": 0.5176240210849334,
+            "paired_95_latency_ratio": [
+              0.5042278707211064,
+              0.5297117661582135
+            ],
+            "token_ratio": 0.9686972600930424,
+            "paired_95_token_ratio": [
+              0.9474303692438248,
+              0.987420015552564
+            ]
+          },
+          "sc4_4x1": {
+            "delta_accuracy_pp": 0.0,
+            "paired_95_accuracy_pp": [
+              0.0,
+              0.0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "lost_upper97_5_pct": 7.39727853472802,
+            "latency_ratio": 1.0,
+            "paired_95_latency_ratio": [
+              1.0,
+              1.0
+            ],
+            "token_ratio": 1.0,
+            "paired_95_token_ratio": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "selected": {
+        "n": 48,
+        "correct": 14,
+        "accuracy_pct": 29.166666666666668,
+        "accuracy_pct_95": [
+          16.666666666666664,
+          41.66666666666667
+        ],
+        "tokens_mean": 1259.4166666666667,
+        "second_batch_rate": 0.75,
+        "no_answer": 27,
+        "latency_mean_s": 24.036019214583423,
+        "latency_p50_s": 27.26740239999708,
+        "latency_p95_s": 31.911841930000442,
+        "controller_mean_s": 4.993125018396919e-05,
+        "peak_allocated_MiB": 3038.99072265625,
+        "paired": {
+          "consensus2": {
+            "delta_accuracy_pp": 0.0,
+            "paired_95_accuracy_pp": [
+              0.0,
+              0.0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "lost_upper97_5_pct": 7.39727853472802,
+            "latency_ratio": 0.9253392870711967,
+            "paired_95_latency_ratio": [
+              0.8732101641767087,
+              0.9710539711162659
+            ],
+            "token_ratio": 0.928630679898,
+            "paired_95_token_ratio": [
+              0.8757145261956714,
+              0.9738753083298746
+            ]
+          },
+          "sc4_2x2": {
+            "delta_accuracy_pp": 0.0,
+            "paired_95_accuracy_pp": [
+              0.0,
+              0.0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "lost_upper97_5_pct": 7.39727853472802,
+            "latency_ratio": 0.8863419118949742,
+            "paired_95_latency_ratio": [
+              0.8254094552272647,
+              0.9424904421819472
+            ],
+            "token_ratio": 0.8871604467207702,
+            "paired_95_token_ratio": [
+              0.8268238379457473,
+              0.941270370918553
+            ]
+          },
+          "sc4_4x1": {
+            "delta_accuracy_pp": 6.25,
+            "paired_95_accuracy_pp": [
+              -2.083333333333333,
+              14.583333333333334
+            ],
+            "gained": 4,
+            "lost": 1,
+            "lost_upper97_5_pct": 11.069616059315223,
+            "latency_ratio": 1.712327627371722,
+            "paired_95_latency_ratio": [
+              1.597322274269997,
+              1.8187757965898919
+            ],
+            "token_ratio": 0.9158283844382499,
+            "paired_95_token_ratio": [
+              0.8601378200526909,
+              0.9669673810274189
+            ]
+          }
+        }
+      }
+    }
+  },
+  "manifest": {
+    "configuration": {
+      "batch_digest": "SHA-256 of a UTF-8 JSON object with the retained token ID sequence for each continuation",
+      "collection_manifest_sha256": "524347ffb88f9dc7a46c1b403bf2d999ab5c089ff2225300336dd104aad1a6b9",
+      "cuda": "12.1",
+      "decision_module_sha256": "78ddd48822164ad0a7cf1a07fa3ec8e68f6e21cada1107c4103fb44275c55e7c",
+      "generation_module_sha256": "f989674d70b3ae8805f305924525c034831b4ab66559595904fe1d73c5e7156b",
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "input_sha256": "276310a199616dd7d8ac88d6256a851ef6efe95add6efa2cf05dc08f500f0187",
+      "latency_scope": "CUDA-synchronized wall clock from prompt preparation through final vote",
+      "methods": [
+        "sc4_2x2",
+        "sc4_4x1",
+        "consensus2",
+        "selected"
+      ],
+      "n_per_dataset": 48,
+      "ordered_question_ids": [
+        "gsm8k_test_0098",
+        "math_test_prealgebra_0174",
+        "gsm8k_test_1242",
+        "math_test_prealgebra_0655",
+        "gsm8k_test_0256",
+        "math_test_algebra_0665",
+        "gsm8k_test_0458",
+        "math_test_number_theory_0056",
+        "gsm8k_test_0841",
+        "math_test_number_theory_0251",
+        "gsm8k_test_0327",
+        "math_test_precalculus_0231",
+        "gsm8k_test_0699",
+        "math_test_intermediate_algebra_0685",
+        "gsm8k_test_0267",
+        "math_test_algebra_0050",
+        "gsm8k_test_0666",
+        "math_test_prealgebra_0006",
+        "gsm8k_test_0087",
+        "math_test_precalculus_0443",
+        "gsm8k_test_0680",
+        "math_test_counting_and_probability_0029",
+        "gsm8k_test_1279",
+        "math_test_intermediate_algebra_0079",
+        "gsm8k_test_0674",
+        "math_test_algebra_0760",
+        "gsm8k_test_1201",
+        "math_test_precalculus_0211",
+        "gsm8k_test_1074",
+        "math_test_intermediate_algebra_0007",
+        "gsm8k_test_1066",
+        "math_test_geometry_0469",
+        "gsm8k_test_0246",
+        "math_test_geometry_0334",
+        "gsm8k_test_0268",
+        "math_test_prealgebra_0791",
+        "gsm8k_test_1092",
+        "math_test_counting_and_probability_0178",
+        "gsm8k_test_0210",
+        "math_test_geometry_0186",
+        "gsm8k_test_1048",
+        "math_test_geometry_0329",
+        "gsm8k_test_0447",
+        "math_test_number_theory_0514",
+        "gsm8k_test_0787",
+        "math_test_algebra_0915",
+        "gsm8k_test_0761",
+        "math_test_prealgebra_0632",
+        "gsm8k_test_0712",
+        "math_test_counting_and_probability_0228",
+        "gsm8k_test_0075",
+        "math_test_intermediate_algebra_0835",
+        "gsm8k_test_0185",
+        "math_test_counting_and_probability_0318",
+        "gsm8k_test_0422",
+        "math_test_algebra_0105",
+        "gsm8k_test_1097",
+        "math_test_intermediate_algebra_0802",
+        "gsm8k_test_0471",
+        "math_test_algebra_0407",
+        "gsm8k_test_1015",
+        "math_test_intermediate_algebra_0410",
+        "gsm8k_test_1073",
+        "math_test_intermediate_algebra_0707",
+        "gsm8k_test_0304",
+        "math_test_algebra_1060",
+        "gsm8k_test_1152",
+        "math_test_precalculus_0422",
+        "gsm8k_test_1103",
+        "math_test_prealgebra_0395",
+        "gsm8k_test_0669",
+        "math_test_algebra_0053",
+        "gsm8k_test_0601",
+        "math_test_precalculus_0190",
+        "gsm8k_test_0760",
+        "math_test_prealgebra_0597",
+        "gsm8k_test_1020",
+        "math_test_number_theory_0483",
+        "gsm8k_test_0755",
+        "math_test_number_theory_0325",
+        "gsm8k_test_1271",
+        "math_test_prealgebra_0202",
+        "gsm8k_test_0061",
+        "math_test_algebra_0580",
+        "gsm8k_test_0433",
+        "math_test_algebra_0583",
+        "gsm8k_test_0508",
+        "math_test_prealgebra_0199",
+        "gsm8k_test_0767",
+        "math_test_intermediate_algebra_0752",
+        "gsm8k_test_0554",
+        "math_test_intermediate_algebra_0546",
+        "gsm8k_test_0041",
+        "math_test_prealgebra_0078",
+        "gsm8k_test_0318",
+        "math_test_precalculus_0400"
+      ],
+      "policy_sha256": "89bdeb776f4cc7704e1d9bf2ca201e214ae07ab4f15abc9c517b7e1fd6b26220",
+      "schema": "phase5-online-v1",
+      "script_sha256": "03f0c313e953732db9a1219729038a76c2b6e031668c1582be4e259197784d22",
+      "selected_alias": "selected",
+      "selected_method": "one_valid",
+      "telemetry_scope": "Only first-batch scores required by a decision are calculated during online timing",
+      "torch": "2.5.1+cu121",
+      "warmup_question_id": "gsm8k_train_1075"
+    },
+    "created_utc": "2026-12-01T04:09:02.739406+00:00"
+  },
+  "bootstrap_seed": 151,
+  "bootstrap_reps": 10000
+}

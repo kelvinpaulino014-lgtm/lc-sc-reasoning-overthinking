@@ -1,0 +1,18 @@
+{"utc": "2026-12-01T00:17:25.662756+00:00", "stage": "waiting_for_development"}
+{"utc": "2026-12-01T00:18:35.341197+00:00", "stage": "waiting_for_development"}
+{"utc": "2026-12-01T00:20:40.990132+00:00", "stage": "waiting_for_development"}
+{"utc": "2026-12-01T00:21:37.406665+00:00", "stage": "waiting_for_development"}
+{"utc": "2026-12-01T01:17:12.484268+00:00", "stage": "allocation", "created": "2026-11-30T22:17:12.483268-03:00", "remaining_s": 24892, "dev_mean_s": 22.995309609999957, "prior_online_s_per_question": 80, "forecast_online_s_per_question": 81.39932605309718, "forecast_full_replay_s": 9198.123843999983, "n_online_per_dataset": 48, "holdout_deadline": "2026-12-01T02:46:50-03:00", "online_deadline": "2026-12-01T05:05:04-03:00", "decision_inputs": "only development generation durations and elapsed time"}
+{"utc": "2026-12-01T01:17:12.490268+00:00", "stage": "training", "process": 28640, "argv": ["D:\\UnB\\MESTRADO\\DISCIPLINAS\\REDES NEURAIS E APRENDIZAGEM DE MAQ\\Projeto_2\\.venv\\Scripts\\python.exe", "-u", "scripts/09_train_phase5.py", "fit", "--out", "D:\\UnB\\MESTRADO\\DISCIPLINAS\\REDES NEURAIS E APRENDIZAGEM DE MAQ\\Projeto_2_Fase5\\results\\phase5"]}
+{"utc": "2026-12-01T01:17:12.495263+00:00", "stage": "holdout_generation", "process": 26732, "argv": ["D:\\UnB\\MESTRADO\\DISCIPLINAS\\REDES NEURAIS E APRENDIZAGEM DE MAQ\\Projeto_2\\.venv\\Scripts\\python.exe", "-u", "scripts/08_collect_phase5.py", "--partition", "holdout", "--deadline", "2026-12-01T02:46:50-03:00", "--out", "D:\\UnB\\MESTRADO\\DISCIPLINAS\\REDES NEURAIS E APRENDIZAGEM DE MAQ\\Projeto_2_Fase5\\results\\phase5"]}
+{"utc": "2026-12-01T01:17:18.998829+00:00", "stage": "training", "exit_code": 0}
+{"utc": "2026-12-01T04:08:33.770857+00:00", "stage": "holdout_generation", "exit_code": 0}
+{"utc": "2026-12-01T04:08:34.762401+00:00", "stage": "online", "process": 33040, "argv": ["D:\\UnB\\MESTRADO\\DISCIPLINAS\\REDES NEURAIS E APRENDIZAGEM DE MAQ\\Projeto_2\\.venv\\Scripts\\python.exe", "-u", "scripts/10_benchmark_phase5_online.py", "--out", "D:\\UnB\\MESTRADO\\DISCIPLINAS\\REDES NEURAIS E APRENDIZAGEM DE MAQ\\Projeto_2_Fase5\\results\\phase5", "--n-per-dataset", "48", "--deadline", "2026-12-01T05:05:04-03:00"]}
+{"utc": "2026-12-01T06:18:43.634507+00:00", "stage": "online", "exit_code": 0}
+{"utc": "2026-12-01T06:18:43.642019+00:00", "stage": "replay", "process": 17256, "argv": ["D:\\UnB\\MESTRADO\\DISCIPLINAS\\REDES NEURAIS E APRENDIZAGEM DE MAQ\\Projeto_2\\.venv\\Scripts\\python.exe", "-u", "scripts/09_train_phase5.py", "replay", "--out", "D:\\UnB\\MESTRADO\\DISCIPLINAS\\REDES NEURAIS E APRENDIZAGEM DE MAQ\\Projeto_2_Fase5\\results\\phase5", "--phase4-controls"]}
+{"utc": "2026-12-01T06:19:11.324822+00:00", "stage": "replay", "exit_code": 0}
+{"utc": "2026-12-01T06:19:11.330852+00:00", "stage": "online_analysis", "process": 28696, "argv": ["D:\\UnB\\MESTRADO\\DISCIPLINAS\\REDES NEURAIS E APRENDIZAGEM DE MAQ\\Projeto_2\\.venv\\Scripts\\python.exe", "-u", "scripts/11_analyze_phase5_online.py", "--out", "D:\\UnB\\MESTRADO\\DISCIPLINAS\\REDES NEURAIS E APRENDIZAGEM DE MAQ\\Projeto_2_Fase5\\results\\phase5"]}
+{"utc": "2026-12-01T06:19:18.154982+00:00", "stage": "online_analysis", "exit_code": 0}
+{"utc": "2026-12-01T06:19:18.155981+00:00", "stage": "stages_finished", "replay_exit": 0, "online_exit": 0, "online_analysis_exit": 0}
+{"utc": "2026-12-01T06:19:18.564462+00:00", "stage": "report", "process": 19000, "argv": ["D:\\UnB\\MESTRADO\\DISCIPLINAS\\REDES NEURAIS E APRENDIZAGEM DE MAQ\\Projeto_2\\.venv\\Scripts\\python.exe", "-u", "scripts/11_report_phase5.py"]}
+{"utc": "2026-12-01T06:19:20.468444+00:00", "stage": "report", "exit_code": 0}
