@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage[margin=1.8cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{unbblue}{RGB}{0,51,102}
+\definecolor{mutedgray}{RGB}{90,98,106}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{mutedgray}{UnB --- PPGI0034 (Redes Neurais e Aprendizagem de Máquina)}}
+\rhead{\small\textcolor{mutedgray}{Projeto 2: Resultados da Fase 5}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{
+  \vspace{-1.0cm}
+  \textcolor{unbblue}{\textbf{Fase 5 --- Controlador de Orçamento Inter-Lotes e Medição Online em GPU}}\\
+  \large \texttt{Qwen/Qwen2.5-1.5B-Instruct} na RTX~3050~6GB (560 Questões Inéditas Deduplicadas)\\
+  \normalsize \textcolor{mutedgray}{Política Congelada \texttt{one\_valid} (SHA-256 \texttt{0956e681...68cf42}) --- Replay Pareado e GPU Real}
+}
+\author{
+  Kelvin Rafael Paulino Buss \\
+  \small Programa de Pós-Graduação em Informática (PPGI0034) --- Universidade de Brasília (UnB)
+}
+\date{01 de Dezembro de 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+A Fase~5 avaliou o controle de orçamento inter-lotes sobre \textbf{560 questões} estritamente inéditas e deduplicadas entre GSM8K e \texttt{MATH excl.\ MATH-500} (\texttt{train=48}, \texttt{calibration=32}, \texttt{holdout=200} por base; \texttt{online=48} por base). Sob seleção pré-registrada em calibração, a política discreta \texttt{one\_valid} foi congelada antes do teste com hash SHA-256 \texttt{0956e681119555e72e3ba79c46d1b5ecf5762be1343e2e3014bfd3c81f68cf42}. No replay pareado ($n=400$), \texttt{one\_valid} reduziu tokens frente a \texttt{consensus2} em \textbf{15,21\%} no GSM8K ($766{,}3$ vs.\ $903{,}8$ tok; $70{,}00\%$ Acc) e \textbf{6,52\%} no MATH ($1223{,}4$ vs.\ $1308{,}7$ tok; \textbf{31,50\%} Acc com \textbf{0 perdas} e limite binomial unilateral de 97,5\% $= \mathbf{1{,}83\%}$). Na medição real \emph{online} em GPU (RTX~3050~6GB, $n=96$), \texttt{one\_valid} atingiu razão de latência de \textbf{0,86x} no GSM8K ($15{,}21\text{\,s}$ vs.\ $17{,}61\text{\,s}$, \textbf{36/48} vs.\ 35/48 acertos) e \textbf{0,93x} no MATH ($24{,}04\text{\,s}$ vs.\ $25{,}98\text{\,s}$, \textbf{14/48} acertos).
+\end{abstract}
+
+\section{Cobertura, Integridade e Auditoria Contínua}
+Foram executadas 21 inspeções periódicas de auditoria em \texttt{results/phase5/audits.jsonl} durante toda a coleta e avaliação em GPU, registrando \textbf{0 alertas} e \textbf{0 erros}. A divisão deduplicada isolou $48$ questões de treino, $32$ de calibração e $200$ de \emph{holdout} para cada base (GSM8K e \texttt{MATH excl.\ MATH-500}), com alocação online de $48$ questões por base (\texttt{allocation.json}).
+
+\section{Avaliação por Replay Pareado ($n=200$/base, $400$ questões)}
+A Tabela~\ref{tab:p5_replay_doc} resume os resultados completos no \emph{holdout} de replay. No GSM8K, \texttt{one\_valid} obteve 1 ganho e 4 perdas frente a \texttt{consensus2} (limite binomial unilateral de 97,5\% $=5{,}04\%$). No MATH, registrou \textbf{0 ganhos e 0 perdas} (limite binomial unilateral de 97,5\% $=1{,}83\%$).
+
+\begin{table}[H]
+\centering
+\caption{Resultados do replay pareado da Fase~5 ($n=200$/base).}
+\label{tab:p5_replay_doc}
+\scriptsize
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Base} & \textbf{Método} & \textbf{Acurácia (\%)} & \textbf{Tokens Médios} & \textbf{Ganhos / Perdas vs.\ Consenso} \\
+\midrule
+GSM8K & \texttt{sc4\_2x2} & 71,50 & 1162,6 & 0 / 0 \\
+GSM8K & \texttt{sc2} & 63,00 & 580,2 & 3 / 20 \\
+GSM8K & \texttt{consensus2} & 71,50 & 903,8 & 0 / 0 \\
+GSM8K & \textbf{\texttt{one\_valid} (Congelado)} & \textbf{70,00} & \textbf{766,3} & \textbf{1 / 4} \\
+GSM8K & \texttt{phase4\_gru} & 71,50 & 902,7 & 0 / 0 \\
+GSM8K & \texttt{oracle\_preserve\_sc4} & 73,00 & 712,1 & 3 / 0 \\
+\midrule
+MATH & \texttt{sc4\_2x2} & 31,50 & 1408,8 & 0 / 0 \\
+MATH & \texttt{sc2} & 29,50 & 701,5 & 1 / 5 \\
+MATH & \texttt{consensus2} & 31,50 & 1308,7 & 0 / 0 \\
+MATH & \textbf{\texttt{one\_valid} (Congelado)} & \textbf{31,50} & \textbf{1223,4} & \textbf{0 / 0} \\
+MATH & \texttt{phase4\_gru} & 31,50 & 1308,5 & 0 / 0 \\
+MATH & \texttt{oracle\_preserve\_sc4} & 32,00 & 1172,9 & 1 / 0 \\
+\midrule
+Overall & \texttt{consensus2} & 51,50 & 1106,2 & 0 / 0 \\
+Overall & \textbf{\texttt{one\_valid} (Congelado)} & \textbf{50,75} & \textbf{994,8} & \textbf{1 / 4} \\
+Overall & \texttt{phase4\_gru} & 51,50 & 1105,6 & 0 / 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{../resultados_e_figuras/figures/acuracia_custo_replay.pdf}
+  \caption{Acurácia vs.\ custo em tokens no replay ($n=400$).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{../resultados_e_figuras/figures/ganhos_perdas_segundo_lote.pdf}
+  \caption{Acertos recuperados vs.\ perdidos pelo 2º lote.}
+\end{minipage}
+\end{figure}
+
+\section{Medição Real Online em GPU (RTX~3050~6GB, $n=48$/base)}
+A Tabela~\ref{tab:p5_gpu_doc} e a Figura~\ref{fig:p5_gpu_doc} apresentam a latência ponta a ponta em GPU (incluindo extração, decisão e voto).
+
+\begin{table}[H]
+\centering
+\caption{Medição online contrabalanceada em GPU (RTX~3050~6GB, $n=48$/base).}
+\label{tab:p5_gpu_doc}
+\scriptsize
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+\textbf{Base} & \textbf{Método} & \textbf{Acertos} & \textbf{Tokens} & \textbf{Lat.\ (s)} & \textbf{p50 (s)} & \textbf{p95 (s)} & \textbf{Razão vs.\ Cons.} & \textbf{VRAM (MiB)} \\
+\midrule
+GSM8K & \texttt{consensus2} & 35/48 & 888,2 & 17,61 & 14,01 & 28,52 & 1,00 & 3004,8 \\
+GSM8K & \texttt{sc4\_2x2} & 35/48 & 1208,2 & 23,81 & 24,45 & 29,00 & 1,35 [1,23--1,50] & 3004,8 \\
+GSM8K & \texttt{sc4\_4x1} & 38/48 & 1194,5 & 12,88 & 13,24 & 15,31 & 0,73 [0,66--0,82] & 3088,5 \\
+GSM8K & \textbf{\texttt{selected} (\texttt{one\_valid})} & \textbf{36/48} & \textbf{761,4} & \textbf{15,21} & \textbf{12,53} & \textbf{28,30} & \textbf{0,86 [0,80--0,93]} & \textbf{3004,8} \\
+\midrule
+MATH & \texttt{consensus2} & 14/48 & 1356,2 & 25,98 & 27,34 & 30,69 & 1,00 & 3039,0 \\
+MATH & \texttt{sc4\_2x2} & 14/48 & 1419,6 & 27,12 & 27,89 & 30,20 & 1,04 [1,00--1,10] & 3039,0 \\
+MATH & \texttt{sc4\_4x1} & 11/48 & 1375,2 & 14,04 & 14,32 & 16,05 & 0,54 [0,52--0,57] & 3123,0 \\
+MATH & \textbf{\texttt{selected} (\texttt{one\_valid})} & \textbf{14/48} & \textbf{1259,4} & \textbf{24,04} & \textbf{27,27} & \textbf{31,91} & \textbf{0,93 [0,87--0,97]} & \textbf{3039,0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{../resultados_e_figuras/figures/latencia_acuracia_online.pdf}
+\caption{Latência \emph{wall-clock} vs.\ acurácia no benchmark real online em GPU ($n=48$/base).}
+\label{fig:p5_gpu_doc}
+\end{figure}
+
+\end{document}

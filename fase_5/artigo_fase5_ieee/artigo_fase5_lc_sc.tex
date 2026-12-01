@@ -1,0 +1,505 @@
+\documentclass[10pt,conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{float}
+
+\setlist[enumerate]{leftmargin=*, noitemsep, topsep=2pt, partopsep=0pt, parsep=0pt}
+\setlist[itemize]{leftmargin=*, noitemsep, topsep=2pt, partopsep=0pt, parsep=0pt}
+
+\definecolor{unbblue}{RGB}{0,51,102}
+\definecolor{unbgreen}{RGB}{0,102,51}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=unbblue,
+    citecolor=unbblue,
+    urlcolor=unbblue
+}
+
+\begin{document}
+
+\title{Controle Dinâmico de \emph{Overthinking} e Escalonamento em Tempo de Teste em SLMs de Raciocínio: Da Poda Intra-Trilha por Entropia ao Controlador Inter-Lotes}
+
+\author{\IEEEauthorblockN{Kelvin Rafael Paulino Buss}
+\IEEEauthorblockA{\textit{Departamento de Ciência da Computação (CIC) -- Pós-Graduação em Informática (PPGI)} \\
+\textit{Programa de Pós-Graduação em Sistemas Mecatrônicos (PPMEC)} \\
+\textit{Universidade de Brasília (UnB)} -- Brasília, DF, Brasil \\
+kelvin.buss@aluno.unb.br \\
+Repositório: \url{https://github.com/kelvinpaulino014-lgtm/lc-sc-reasoning-overthinking}}
+\and
+\IEEEauthorblockN{Prof. Dr. Díbio Leandro Borges}
+\IEEEauthorblockA{\textit{Departamento de Ciência da Computação (CIC)} \\
+\textit{Instituto de Ciências Exatas (IE)} \\
+\textit{Universidade de Brasília (UnB)} -- Brasília, DF, Brasil \\
+dibio@unb.br}
+}
+
+\maketitle
+
+\begin{abstract}
+O escalonamento de computação em tempo de teste (\emph{Test-Time Compute}) via \emph{Chain-of-Thought} (CoT) (WEI et al., 2022) e \emph{Self-Consistency} (SC) (WANG et al., 2023) eleva a acurácia matemática de modelos de linguagem compactos (\emph{Small Language Models} -- SLMs, 1,5B), mas induz \emph{overthinking}: cadeias longas degradam a acurácia em uma curva em ``U invertido'' (WU et al., 2026) por sobrecorreção (HAO et al., 2026) e diluição de atenção (FENG et al., 2026). Este trabalho investiga o controle conjunto da matriz $N \times L$ ao longo de um estudo empírico progressivo em cinco fases (Fases~1 a~5) sobre GSM8K (COBBE et al., 2021) e MATH (HENDRYCKS et al., 2021; LIGHTMAN et al., 2024). Em trilhas \texttt{<think>} de \texttt{DeepSeek-R1-Distill-Qwen-1.5B} ($n=200$/base), o decodificador \textbf{LC-SC (\emph{Length-Calibrated Self-Consistency})} com janela causal pré-pico de entropia e calibração multi-feature eleva a acurácia de \textbf{85,0\%} (Fase~1) para \textbf{97,0\%} no GSM8K (economia de \textbf{80,9\%} de tokens, ECE \textbf{2,50\%}) e de \textbf{85,5\%} para \textbf{94,5\%} no MATH-500 (economia de \textbf{77,5\%}, ECE \textbf{2,68\%}), superando Wu et al.\ (LFV) e Huang et al.\ (CaTS). Em seguida, avaliamos uma política neural sequencial compacta (\texttt{GRU}, \textbf{1.490 parâmetros}, inspirada em HAO et al., 2026), obtendo \texttt{stop\_F1} de \textbf{0,9979/0,9976} em validação cruzada (Fase~3), mas identificando \emph{domain shift} ao transferir para \texttt{Qwen/Qwen2.5-1.5B-Instruct} em GPU local (RTX~3050~6GB). Por fim, dois protocolos pré-registrados em domínio (Fase~4: $416$ questões; Fase~5: $560$ questões inéditas e deduplicadas) demonstram que, em SLMs instruídos concisos, a regra estrutural congelada \texttt{one\_valid} (SHA-256) reduz tokens em \textbf{15,21\%} (GSM8K) e \textbf{6,52\%} (MATH, $0$ perdas, limite binomial unilateral de $1{,}83\%$), reduzindo a latência real em GPU para \textbf{0,86x} ($15{,}21\text{\,s}$ vs.\ $17{,}61\text{\,s}$) e \textbf{0,93x} ($24{,}04\text{\,s}$ vs.\ $25{,}98\text{\,s}$).
+
+\vspace{2pt}
+\noindent\textbf{\textit{Abstract}}---\textit{Test-Time Compute scaling via Chain-of-Thought (CoT) (WEI et al., 2022) and Self-Consistency (SC) (WANG et al., 2023) improves mathematical reasoning in 1.5B Small Language Models (SLMs), yet unrestricted generation triggers overthinking and an inverted-U accuracy curve (WU et al., 2026). We present a five-phase empirical investigation of joint $N \times L$ budget control across GSM8K and MATH. On verbose reasoning traces (\texttt{DeepSeek-R1-Distill-Qwen-1.5B}, $n=200$/dataset), our causal pre-spike entropy LC-SC decoder advances accuracy from 85.0\% to \textbf{97.0\%} on GSM8K (80.9\% token savings, ECE 2.50\%) and from 85.5\% to \textbf{94.5\%} on MATH-500 (77.5\% token savings, ECE 2.68\%), outperforming Length-Filtered Vote (WU et al., 2026) and CaTS (HUANG et al., 2026). We further train a 1,490-parameter GRU stopping policy (Phase 3), diagnose cross-model domain shift on \texttt{Qwen2.5-1.5B-Instruct}, and execute two preregistered in-domain GPU studies on an RTX 3050 6GB (Phases 4--5, 416 and 560 unseen questions). Results reveal two distinct regimes: intra-trace entropy pruning dominates verbose \texttt{<think>} models, whereas a SHA-256 frozen inter-batch \texttt{one\_valid} controller dominates concise instruction-tuned SLMs, cutting real GPU latency to \textbf{0.86x} (GSM8K) and \textbf{0.93x} (MATH) with zero MATH losses.}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Test-Time Compute, Chain-of-Thought, Self-Consistency, Overthinking, Entropia de Shannon, Calibração, SLMs, ICLR 2026.
+\end{IEEEkeywords}
+
+\section{Introdução}
+
+O escalonamento de computação em tempo de teste (\emph{Test-Time Compute}) tornou-se um dos principais vetores de ganho em raciocínio matemático para modelos compactos (\emph{Small Language Models} -- SLMs, $\sim$1,5B parâmetros) (DEEPSEEK-AI, 2025; YANG et al., 2024). Ao combinar geração em Cadeia de Pensamento (\emph{Chain-of-Thought} -- CoT) (WEI et al., 2022) com amostragem múltipla e votação por \emph{Self-Consistency} (SC) (WANG et al., 2023), SLMs conseguem resolver problemas complexos sem alterar pesos pré-treinados. Contudo, esse ganho é governado por uma matriz bidimensional de orçamento $N \times L$, onde $N$ representa o número de trajetórias amostradas e $L$ o comprimento de cada cadeia gerada.
+
+Pesquisas recentes apresentadas no ICLR 2026 expõem uma tensão teórica e prática nesse paradigma. Wu et al.\ (2026) demonstram o fenômeno \emph{When More is Less}: em SLMs, a acurácia $A(L)$ segue uma curva em ``U invertido'', degradando quando cadeias ultrapassam um comprimento ótimo $L^*$. Hao et al.\ (2026) associam essa queda à sobrecorreção (\emph{over-correction}) e propõem navegadores ultracompactos ($<3$K parâmetros) para controle em inferência, enquanto Feng et al.\ (2026) atribuem a perda à diluição de atenção em contextos longos e propõem adaptação interna em tempo de teste (\emph{In-Place TTT}). Paralelamente, Huang et al.\ (2026) introduzem o CaTS (\emph{Calibrated Test-Time Scaling}), que reduz $N$ dinamicamente por confiança calibrada, mas ignora a dimensão intra-trilha $L$.
+
+A partir dessa lacuna, este trabalho investiga quatro Questões de Pesquisa (QPs):
+\begin{itemize}
+  \item \textbf{QP1:} A combinação causal de parada intra-trilha ($L$-Stopping por entropia de Shannon), penalização calibrada de comprimento e parada inter-trilhas ($N$-Stopping) supera os \emph{baselines} de ICLR~2026 na fronteira de Pareto acurácia--tokens?
+  \item \textbf{QP2:} Uma política neural sequencial ultracompacta ($<3$K parâmetros) consegue aprender o critério ótimo de parada sem vazar dados de teste, e como ela se comporta sob mudança de modelo (\emph{domain shift})?
+  \item \textbf{QP3:} Em SLMs instruídos concisos (\texttt{Qwen/Qwen2.5-1.5B-Instruct}) executados \emph{online} em GPU local (RTX~3050~6GB), o ganho principal provém de poda intra-trilha, de parada inter-lotes ou da geometria de loteamento (\emph{batching})?
+  \item \textbf{QP4:} Sob protocolo pré-registrado e deduplicado, controladores neurais ou lineares parametrizados superam regras estruturais discretas na decisão de alocar um segundo lote de geração?
+\end{itemize}
+
+As principais contribuições deste artigo são:
+\begin{enumerate}
+  \item \textbf{Decodificador LC-SC Calibrado (Fases 1--2):} arquitetura causal com janela pré-pico de entropia e calibração multi-feature sem vazamento, atingindo \textbf{97,0\%} no GSM8K ($-80{,}9\%$ tokens, ECE \textbf{2,50\%}) e \textbf{94,5\%} no MATH-500 ($-77{,}5\%$ tokens, ECE \textbf{2,68\%}).
+  \item \textbf{Política Neural Compacta e Diagnóstico de \emph{Domain Shift} (Fase 3):} treinamento multi-seed de \texttt{NeuralStoppingPolicy} (\texttt{GRU}, 1.490 parâmetros) e avaliação real em GPU com \texttt{StoppingCriteria}, evidenciando o impacto do desalinhamento estrutural entre trilhas \texttt{<think>} e modelos instruídos.
+  \item \textbf{Avaliação Pré-Registrada em Domínio e Geometria de Latência (Fases 4--5):} coleta e avaliação em $416$ (Fase~4) e $560$ questões inéditas (Fase~5) em GPU real, demonstrando que o controlador estrutural congelado \texttt{one\_valid} reduz latência real para \textbf{0,86x} (GSM8K) e \textbf{0,93x} (MATH) com zero perdas no MATH.
+  \item \textbf{Síntese de Dois Regimes de Escalonamento:} caracterização empírica e estatística de quando priorizar poda intra-trilha versus parada inter-lotes e paralelismo em lote.
+\end{enumerate}
+
+\section{Trabalhos Relacionados e Fundamentação Teórica}
+
+O raciocínio passo a passo por \emph{Chain-of-Thought} (WEI et al., 2022) e sua extensão estocástica por \emph{Self-Consistency} (WANG et al., 2023) estabelecem que agregar $N$ amostras independentes por voto majoritário reduz a variância de erros aritméticos e lógicos. Para conter o custo linear $O(N \cdot L)$, \emph{Adaptive-Consistency} (AGGARWAL et al., 2023) interrompe a amostragem quando o consenso parcial atinge um critério estatístico, enquanto Guo et al.\ (2017) fornecem as métricas padrão de calibração --- \emph{Expected Calibration Error} (ECE) e \emph{Brier Score} --- essenciais para decidir quando confiar em uma resposta intermediária.
+
+No contexto específico de SLMs e \emph{overthinking}, quatro avanços recentes de ICLR~2026 fundamentam nossa investigação e definem os eixos de comparação deste artigo:
+\begin{itemize}
+  \item \textbf{Curva em U Invertido e LFV (WU et al., 2026):} demonstra que a acurácia $A(L)$ cresce até um ótimo $L^*$ e decresce para $L > L^*$ devido ao acúmulo de etapas redundantes. O \emph{Length-Filtered Vote} (LFV) aplica filtragem \emph{post-hoc} descartando cadeias longas na agregação final, melhorando a acurácia, mas ainda paga 100\% do custo de geração em GPU antes de descartar as amostras.
+  \item \textbf{CaTS (HUANG et al., 2026):} calibra escores de confiança por amostra para interromper precocemente no eixo $N$, economizando $\sim$30\% de tokens, porém sem interromper cadeias individualmente longas no eixo $L$.
+  \item \textbf{Navegação Compacta $<3$K Parâmetros (HAO et al., 2026):} formula o controle de raciocínio como um problema de decisão sequencial em tempo de inferência resolvido por políticas neurais minúsculas ($<3.000$ parâmetros) que evitam sobrecorreções sem re-treinar o LLM base.
+  \item \textbf{In-Place TTT e Diluição de Atenção (FENG et al., 2026):} evidencia que a entropia da atenção se dispersa em contextos extensos e propõe adaptação de estado em tempo de teste, contrastando com métodos \emph{training-free} ou controladores externos leves.
+\end{itemize}
+
+Formalmente, dado um orçamento máximo $N_{\max} \times L_{\max}$, o custo total em tokens de uma questão $x$ é $C(x) = \sum_{i=1}^{N(x)} L_i(x)$. Métodos que atuam apenas em $N$ (como WANG et al., 2023; AGGARWAL et al., 2023; HUANG et al., 2026) reduzem $N(x)$ mantendo $L_i(x)$ irrestrito, enquanto métodos \emph{post-hoc} (WU et al., 2026) mantêm $C(x) = N_{\max} \cdot \bar{L}$. O LC-SC busca minimizar $C(x)$ atuando simultaneamente sobre $L_i(x)$ (via poda causal por entropia ou parada inter-lotes) e $N(x)$ (via consenso calibrado).
+
+\section{Metodologia e Progressão Experimental em 5 Fases}
+
+Para responder às QPs~1--4 com rigor científico e zero vazamento de dados (\emph{zero data leakage}), o projeto foi conduzido em cinco fases encadeadas, onde cada fase respondeu às limitações observadas na anterior.
+
+\subsection{Fases 1 e 2: LC-SC Intra-Trilha por Entropia e Calibração Multi-Feature}
+Sobre 8.960 trilhas completas coletadas em GPU com \texttt{DeepSeek-R1-Distill-Qwen-1.5B} (4.480 no GSM8K e 4.480 no MATH-500, particionadas estritamente em \texttt{val\_calibration} $n=80$ questões e \texttt{test} $n=200$ questões/base), o LC-SC monitora a entropia de Shannon token a token $H_t = -\sum_v p_t(v)\log p_t(v)$:
+\begin{itemize}
+  \item \textbf{Fase 1 (Heurístico):} \emph{L-Stopping} interrompia ao cruzar $\tau_H \le 0{,}76$ em um único passo, usando confiança bruta penalizada por $\exp(-0{,}35(H-0{,}35))$ e \emph{N-Stopping} rígido ($n_{\min}=6$).
+  \item \textbf{Fase 2 (Calibrado e Causal):} diagnosticou-se que o teto de $\tau_H = 0{,}76$ truncava trilhas em convergência e que ler a confiança no passo de pico contaminava o sinal. Expandimos $\tau_H \in [0{,}75;\, 1{,}25]$ ($\tau_H=1{,}2133$ no GSM8K; $1{,}2318$ no MATH-500) e adotamos uma janela causal de $k=2$ passos com extração de estatísticas limpas pré-pico (\texttt{conf\_at\_stop}, \texttt{ent\_at\_stop}):
+  \begin{equation}
+  \bar{H}_k(t) = \frac{1}{k}\sum_{j=t-k+1}^{t} H_j > \tau_H \quad \text{e} \quad t \ge L_{\min}.
+  \end{equation}
+  Sobre o split \texttt{val\_calibration} (validação cruzada 5-fold), ajustamos: (i) \texttt{trace\_clf\_lcsc} (\texttt{StandardScaler + LogisticRegression(C=1.0)}) sobre 5 features pós-\emph{L-Stop} ($\text{conf}_{\text{stop}}, \text{ent}_{\text{stop}}, \text{was\_trunc}, t/L^*, (t-L^*)/\sigma_L$), (ii) \emph{N-Stopping} adaptativo ($n_{\min}=3, \gamma=0{,}78, \lambda=0{,}85$) e (iii) \texttt{q\_clf\_lcsc} (\texttt{LogisticRegression(C=0.5)}) sobre 6 features agregadas da questão (razão de consenso, margem, confiança média, fração truncada, fração de orçamento $N/N_{\max}$ e entropia média).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig1_inverted_u_curve.pdf}
+\caption{Curva em U invertido de acurácia versus comprimento de geração ($L$) reproduzida nas trilhas de raciocínio (\texttt{DeepSeek-R1-Distill-Qwen-1.5B}).}
+\label{fig:inverted_u}
+\end{figure}
+
+\subsection{Fase 3: Política Neural Compacta (1.490 Params) e Teste Real Online}
+Inspirados por Hao et al.\ (2026), implementamos \texttt{NeuralStoppingPolicy}: uma camada \texttt{GRU(6,16)} + \texttt{LayerNorm(16)} + \texttt{Linear(16,16)+SiLU+Dropout(0.1)+Linear(16,2)}, totalizando \textbf{1.490 parâmetros} ($<3.000$). O modelo recebe 6 features sequenciais ($H_t, \Delta H_t, \text{logprob}_t, t/L^*, \text{has\_answer\_cue}$ e sinal auxiliar), sendo treinado em \texttt{val\_calibration} via 5-Fold CV $\times$ 5 sementes (\texttt{[42, 101, 2026, 777, 999]}) com \emph{early stopping} e função de perda mascarada combinando entropia cruzada binária e Brier Score:
+\begin{equation}
+\mathcal{L}_{\text{policy}} = \frac{1}{|M|}\sum_{t \in M} \Big[\text{BCE}(\hat{s}_t, s_t) + \big(\hat{p}_t - y_i\big)^2\Big],
+\end{equation}
+onde $\hat{s}_t$ é a probabilidade de parada no passo $t$, $\hat{p}_t$ a probabilidade estimada de corretude e $y_i \in \{0,1\}$ o acerto final da trilha. Na etapa online em GPU (\texttt{Qwen/Qwen2.5-1.5B-Instruct} FP16, RTX~3050~6GB), acoplamos a política ao \texttt{transformers.StoppingCriteria}. Uma auditoria intermediária detectou disparo prematuro sobre números intermediários, corrigido via delimitador explícito (\texttt{\_EXPLICIT\_ANSWER\_CUE\_RE}: \verb|\boxed{...}|, \verb|####| ou \emph{Therefore, the answer is}).
+
+\subsection{Fase 4: Protocolo Pré-Registrado em Domínio com Trilhas Reais}
+Para eliminar o \emph{domain shift} entre \texttt{DeepSeek-R1-Distill} e \texttt{Qwen2.5-1.5B-Instruct}, a Fase~4 coletou \textbf{416 questões} reais diretamente em \texttt{Qwen/Qwen2.5-1.5B-Instruct} FP16 (4 amostras/questão, limite 384 tokens, RTX~3050~6GB): \texttt{train=160}, \texttt{calibration=64} e \texttt{holdout=192}. A política GRU e a regressão logística foram ajustadas exclusivamente em \texttt{train} sobre janelas causais de $w=24$ tokens (capturando tendência local de entropia, log-probabilidade acumulada e presença de resposta completa sem acesso a tokens futuros), congeladas via SHA-256 em \texttt{calibration} (\texttt{deployment\_seed=101}, \texttt{best\_cal\_loss=0,0137}) e avaliadas tanto em replay pareado ($n=192$) quanto em GPU online ($n=96$: 48/base), comparando \texttt{sc4\_2x2}, \texttt{sc4\_4x1}, \texttt{consensus2}, \texttt{logistic} e \texttt{gru}.
+
+\subsection{Fase 5: Controlador de Orçamento Inter-Lotes e Limites Binomiais Exatos}
+Como a Fase~4 mostrou que \texttt{Qwen2.5-1.5B-Instruct} emite \verb|\boxed{}| próximo ao \texttt{EOS}, a Fase~5 formalizou um protocolo pré-registrado focado na decisão inter-lotes após o primeiro lote de 2 amostras (\texttt{sc4\_2x2} vs.\ parada após o 1º lote):
+\begin{itemize}
+  \item \textbf{Partição Estritamente Deduplicada:} \textbf{560 questões} inéditas entre GSM8K e \texttt{MATH excl.\ MATH-500}, divididas por base em \texttt{train=48}, \texttt{calibration=32} e \texttt{holdout=200} ($400$ questões totais em replay; $48$/base $=96$ no benchmark online em GPU).
+  \item \textbf{Candidatos e Congelamento SHA-256:} comparou-se um \texttt{MLP} denso ($\le 1.362$ parâmetros, com camadas ocultas compactas e regularização $L_2$), \texttt{LogisticRegression} regularizada e regras estruturais discretas (\texttt{consensus2}, \texttt{one\_valid}, \texttt{confidence}) sobre o vetor de estado após o 1º lote (validade das duas respostas, concordância, log-probabilidades e entropias iniciais). O critério pré-registrado selecionou \texttt{one\_valid} (menor custo em tokens em \texttt{calibration} entre políticas elegíveis sem perda significativa de acurácia), congelado antes do teste com hash SHA-256 \texttt{0956e681...68cf42}.
+  \item \textbf{Validação Estatística:} além de bootstrap pareado para IC~95\% de acurácia e razão de latência/tokens, calculou-se o limite superior binomial exato unilateral (97,5\%, Clopper--Pearson) para a probabilidade de perda de acerto $p_{\text{loss}}$ ao interromper no 1º lote com $k$ perdas em $n$ questões:
+  \begin{equation}
+  p_{\text{loss}}^{\text{upper}}(97{,}5\%) = \text{Beta}^{-1}(0{,}975;\, k+1,\, n-k),
+  \end{equation}
+  garantindo uma cota conservadora mesmo quando $k=0$ eventos de perda são observados.
+\end{itemize}
+
+\subsection{Auditoria, Reprodutibilidade e Congelamento Pré-Teste}
+Em todas as fases, os splits de calibração e teste foram isolados antes de qualquer ajuste de hiperparâmetros. Na Fase~5, a seleção do controlador ocorreu exclusivamente sobre \texttt{calibration} ($32$ questões/base), com registro de auditoria contínua em GPU a cada 20 minutos ($21$ inspeções, $0$ alertas) e verificação por $35$ testes unitários e de invariantes científicos (\texttt{pytest}). A Tabela~\ref{tab:algoritmo} sintetiza o fluxo de decisão unificado em tempo de inferência.
+
+\begin{table}[t]
+\centering
+\caption{Algoritmo Unificado de Controle em Tempo de Teste ($N \times L$).}
+\label{tab:algoritmo}
+\footnotesize
+\begin{tabular}{@{}p{0.96\linewidth}@{}}
+\toprule
+\textbf{Entrada:} Pergunta $x$, modelo $M$, limiar $\tau_H$, orçamento $N_{\max}=4$ (ou $16$), $L_{\max}=384$. \\
+\textbf{Regime 1 --- Poda Intra-Trilha (Modelos Verbosos \texttt{<think>}):} \\
+\quad 1. Para cada token $t$, calcular entropia $H_t$ e média causal $\bar{H}_2(t)$. \\
+\quad 2. Se pista explícita presente e $\bar{H}_2(t) > \tau_H$ ($t \ge L_{\min}$): truncar em $t$ e extrair estatísticas limpas pré-pico. \\
+\quad 3. Calcular peso calibrado via \texttt{trace\_clf\_lcsc}; interromper $N$ se consenso ponderado $\ge \gamma$. \\
+\textbf{Regime 2 --- Controlador Inter-Lotes (SLMs Instruídos Concisos):} \\
+\quad 1. Gerar Lote 1 ($n=2$ amostras em paralelo $2\times 2$); extrair respostas válidas $\{y_1, y_2\}$. \\
+\quad 2. Aplicar política congelada \texttt{one\_valid} (SHA-256 \texttt{0956e681...}): se $\exists!\, y \text{ válida}$ ou $(y_1 = y_2)$, retornar imediatamente sem Lote 2. \\
+\quad 3. Caso contrário (ambas vazias ou discordantes), gerar Lote 2 ($n=2$) e agregar por voto majoritário sobre respostas válidas. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Síntese da Evolução Experimental em Cinco Fases (SLMs 1,5B em GPU Local RTX~3050~6GB).}
+\label{tab:evolucao_5_fases}
+\small
+\begin{tabular}{@{}p{1.6cm}p{3.4cm}p{3.5cm}p{4.4cm}p{3.6cm}@{}}
+\toprule
+\textbf{Fase} & \textbf{Modelo \& Regime} & \textbf{Mecanismo Principal} & \textbf{Resultado-Chave} & \textbf{Lição / Motivação Seguinte} \\
+\midrule
+\textbf{Fase 1} & \texttt{DeepSeek-R1-Distill} (Offline, $n=200$/base) & LC-SC heurístico ($\tau_H \le 0{,}76$, $n_{\min}=6$) & 85,0\% GSM8K ($-69{,}0\%$ tok); 85,5\% MATH-500 ($-65{,}1\%$ tok) & Teto de $\tau_H$ e leitura no passo de pico limitavam calibração. \\
+\addlinespace
+\textbf{Fase 2} & \texttt{DeepSeek-R1-Distill} (Offline, $n=200$/base) & Janela causal $k=2$ pré-pico + \texttt{trace\_clf} + \texttt{q\_clf} & \textbf{97,0\%} GSM8K ($-80{,}9\%$ tok, ECE \textbf{2,50\%}); \textbf{94,5\%} MATH-500 (ECE \textbf{2,68\%}) & Superou todos os baselines ICLR~2026; motivou política neural online. \\
+\addlinespace
+\textbf{Fase 3} & \texttt{GRU} (1.490p) $\rightarrow$ \texttt{Qwen2.5-1.5B} (Online) & 5-Fold $\times$ 5-Seed CV + \texttt{StoppingCriteria} & \texttt{stop\_F1} 0,9979/0,9976; GSM8K online 70,0\% (+10 p.p.), ECE 40,52\% & Revelou \emph{domain shift} entre \texttt{<think>} e SLM instruído. \\
+\addlinespace
+\textbf{Fase 4} & \texttt{Qwen2.5-1.5B} ($416$ trilhas reais em domínio) & Janela 24 tok + replay ($n=192$) + GPU ($n=96$) & 57,81\% replay ($-14{,}4\%$ tok); 55,21\% online (\textbf{0,890x} lat., ECE 21,37\%) & \texttt{\textbackslash boxed\{\}} surge no EOS; motivou controle inter-lotes. \\
+\addlinespace
+\textbf{Fase 5} & \texttt{Qwen2.5-1.5B} ($560$ inéditas deduplicadas) & Controlador inter-lotes \texttt{one\_valid} (SHA-256) & Replay ($n=400$): $-15{,}21\%$ / $-6{,}52\%$ tok (0 perdas MATH); GPU: \textbf{0,86x} / \textbf{0,93x} & Regra discreta domina controladores densos sob recuperação esparsa. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Resultados Experimentais e Análise}
+
+\subsection{Fases 1 e 2: Comparação com Baselines ICLR 2026 e Ablações}
+As Tabelas~\ref{tab:p2_gsm8k} e~\ref{tab:p2_math} consolidam o desempenho no split \texttt{test} ($n=200$/base). Na Fase~2, o LC-SC resgatou \textbf{165} sobrecorreções no GSM8K e \textbf{170} no MATH-500, alcançando \textbf{97,0\%} no GSM8K (+17,0 p.p.\ sobre Wu et al.\ LFV e Huang et al.\ CaTS; $-80{,}9\%$ tokens vs.\ Standard SC; ECE \textbf{2,50\%}; Brier \textbf{0,0017}) e \textbf{94,5\%} no MATH-500 (+24,0 p.p.\ sobre LFV; +23,0 p.p.\ sobre CaTS; $-77{,}5\%$ tokens; ECE \textbf{2,68\%}; Brier \textbf{0,0028}). A Figura~\ref{fig:pareto_p2} ilustra a dominância na fronteira de Pareto.
+
+\begin{table}[t]
+\centering
+\caption{Comparação no \textbf{GSM8K} (\texttt{test}, $n=200$, \texttt{DeepSeek-R1-Distill-Qwen-1.5B}).}
+\label{tab:p2_gsm8k}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Método} & \textbf{Acc (\%)} & \textbf{IC 95\%} & \textbf{Tok Méd.} & \textbf{Econ.} & \textbf{ECE (\%)} & \textbf{Brier / AUC} \\
+\midrule
+Greedy CoT (WEI et al., 2022) & 64,0 & [57,0; 70,5] & 178,4 & 95,0\% & 17,86 & 0,1957 / 72,4\% \\
+Standard SC (WANG et al., 2023) & 75,0 & [69,5; 81,0] & 3537,4 & 0,0\% & 20,33 & 0,1635 / 52,3\% \\
+LFV (WU et al., 2026) & 80,0 & [75,0; 85,0] & 3537,4 & 0,0\% & 9,92 & 0,1247 / 82,7\% \\
+CaTS (HUANG et al., 2026) & 80,0 & [74,5; 85,5] & 2409,2 & 31,9\% & 13,46 & 0,1345 / 80,4\% \\
+\midrule
+LC-SC Fase 1 (Heurístico) & 85,0 & --- & 1098,3 & 69,0\% & 6,60 & --- / 91,8\% \\
+\textbf{LC-SC Fase 2 (Proposto)} & \textbf{97,0} & \textbf{[94,5; 99,0]} & \textbf{676,5} & \textbf{80,9\%} & \textbf{2,50} & \textbf{0,0017 / 100,0\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Comparação no \textbf{MATH-500} (\texttt{test}, $n=200$, \texttt{DeepSeek-R1-Distill-Qwen-1.5B}).}
+\label{tab:p2_math}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Método} & \textbf{Acc (\%)} & \textbf{IC 95\%} & \textbf{Tok Méd.} & \textbf{Econ.} & \textbf{ECE (\%)} & \textbf{Brier / AUC} \\
+\midrule
+Greedy CoT (WEI et al., 2022) & 57,0 & [50,0; 64,0] & 261,4 & 94,5\% & 22,94 & 0,2204 / 78,6\% \\
+Standard SC (WANG et al., 2023) & 63,5 & [57,0; 71,0] & 4726,2 & 0,0\% & 19,83 & 0,2372 / 42,5\% \\
+LFV (WU et al., 2026) & 70,5 & [64,0; 76,5] & 4726,2 & 0,0\% & 15,94 & 0,1863 / 76,9\% \\
+CaTS (HUANG et al., 2026) & 71,5 & [65,5; 78,5] & 3285,3 & 30,5\% & 12,01 & 0,1791 / 74,6\% \\
+\midrule
+LC-SC Fase 1 (Heurístico) & 85,5 & --- & 1648,3 & 65,1\% & 8,19 & --- / 82,8\% \\
+\textbf{LC-SC Fase 2 (Proposto)} & \textbf{94,5} & \textbf{[91,5; 97,5]} & \textbf{1065,5} & \textbf{77,5\%} & \textbf{2,68} & \textbf{0,0028 / 100,0\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Ganhos ($\Delta$) do LC-SC Fase~2 sobre os \emph{baselines} (Split \texttt{test}, $n=200$/base).}
+\label{tab:deltas_p2}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{GSM8K ($\Delta$ Fase 2)}} & \multicolumn{3}{c}{\textbf{MATH-500 ($\Delta$ Fase 2)}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+\textbf{Baseline} & \textbf{$\Delta$ Acc} & \textbf{Red.\ Tok} & \textbf{$\Delta$ ECE} & \textbf{$\Delta$ Acc} & \textbf{Red.\ Tok} & \textbf{$\Delta$ ECE} \\
+\midrule
+Greedy CoT & +33,0 p.p. & --- & $-$15,36 p.p. & +37,5 p.p. & --- & $-$20,26 p.p. \\
+Standard SC & +22,0 p.p. & 80,9\% & $-$17,83 p.p. & +31,0 p.p. & 77,5\% & $-$17,15 p.p. \\
+Wu et al.\ LFV & +17,0 p.p. & 80,9\% & $-$7,42 p.p. & +24,0 p.p. & 77,5\% & $-$13,26 p.p. \\
+Huang et al.\ CaTS & +17,0 p.p. & 71,9\% & $-$10,96 p.p. & +23,0 p.p. & 67,6\% & $-$9,33 p.p. \\
+LC-SC Fase 1 & +12,0 p.p. & 38,4\% & $-$4,10 p.p. & +9,0 p.p. & 35,4\% & $-$5,51 p.p. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig3_pareto_frontier_acc_vs_tokens.pdf}
+\caption{Fronteira de Pareto (Acurácia vs.\ Tokens) do LC-SC Fase~2 frente aos \emph{baselines} de ICLR~2026.}
+\label{fig:pareto_p2}
+\end{figure}
+
+A Tabela~\ref{tab:ablacao} confirma o papel de cada componente: sem \emph{L-Stopping}, a acurácia cai $-14{,}5$ p.p.\ (GSM8K) e $-22{,}5$ p.p.\ (MATH-500) e a economia zera; sem \emph{N-Stopping}, o custo sobe $3{,}48\times$ / $3{,}28\times$; e sem penalização de comprimento ($\lambda=0$), o ECE salta de $2{,}50\%$ / $2{,}68\%$ para $17{,}81\%$ / $24{,}05\%$.
+
+\begin{table}[t]
+\centering
+\caption{Ablação dos componentes do LC-SC Fase~2 ($n=200$/base).}
+\label{tab:ablacao}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{GSM8K}} & \multicolumn{3}{c}{\textbf{MATH-500}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+\textbf{Variante} & \textbf{Acc (\%)} & \textbf{Tok} & \textbf{ECE (\%)} & \textbf{Acc (\%)} & \textbf{Tok} & \textbf{ECE (\%)} \\
+\midrule
+\textbf{LC-SC Completo} & \textbf{97,0} & \textbf{676,5} & \textbf{2,50} & \textbf{94,5} & \textbf{1065,5} & \textbf{2,68} \\
+s/ L-Stopping (\texttt{NoLStop}) & 82,5 & 3537,4 & 25,08 & 72,0 & 4726,2 & 25,17 \\
+s/ N-Stopping (\texttt{NoNStop}) & 97,0 & 2355,1 & 6,77 & 94,5 & 3497,1 & 6,40 \\
+s/ Penalização ($\lambda=0$) & 80,0 & 887,9 & 17,81 & 70,5 & 1571,1 & 24,05 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Fase 3: Política Neural Compacta e Diagnóstico de \emph{Domain Shift}}
+Em validação cruzada 5-Fold $\times$ 5 sementes sobre \texttt{val\_calibration} (Figura~\ref{fig:p3_curves}), a \texttt{NeuralStoppingPolicy} (1.490 parâmetros) atingiu \texttt{val\_loss} $= 0{,}1104 \pm 0{,}0095$, \texttt{stop\_F1} $= 0{,}9979 \pm 0{,}0015$, \texttt{Brier} $= 0{,}0456$ e \texttt{ROC-AUC} $= 0{,}9739$ no GSM8K ($L^*=134{,}0$), e \texttt{val\_loss} $= 0{,}0845 \pm 0{,}0070$, \texttt{stop\_F1} $= 0{,}9976 \pm 0{,}0018$, \texttt{Brier} $= 0{,}0340$ e \texttt{ROC-AUC} $= 0{,}9821$ no MATH-500 ($L^*=211{,}4$). Ao transferir diretamente para \texttt{Qwen/Qwen2.5-1.5B-Instruct} online em GPU ($n=10$/base, Tabela~\ref{tab:p3_gpu}), o LC-SC atingiu \textbf{70,0\%} no GSM8K (+10,0 p.p.\ sobre Standard SC e CaTS, 100,6 tok/s, 3.960,2 MB VRAM) e 40,0\% no MATH-500, porém com ECE elevado ($40{,}52\%$ / $46{,}27\%$) devido ao \emph{domain shift} entre trilhas \texttt{<think>} e respostas instruídas.
+
+\begin{table}[t]
+\centering
+\caption{Fase 3 --- Benchmark online inicial em GPU (\texttt{Qwen2.5-1.5B-Instruct}, $n=10$/base, RTX~3050~6GB).}
+\label{tab:p3_gpu}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Base} & \textbf{Método} & \textbf{Acc (\%)} & \textbf{Tok} & \textbf{Lat.\ (s)} & \textbf{ECE (\%)} & \textbf{AUC (\%)} \\
+\midrule
+GSM8K & Greedy CoT ($N=1$) & 50,0 & 317,5 & 9,98 & 49,87 & 56,00 \\
+GSM8K & Standard SC ($N=8$) & 60,0 & 2406,5 & 24,04 & 34,45 & 95,83 \\
+GSM8K & CaTS (HUANG et al., 2026) & 60,0 & 1971,9 & 19,93 & 24,14 & 100,00 \\
+GSM8K & \textbf{LC-SC Fase 3 GPU} & \textbf{70,0} & 2501,7 & 24,87 & 40,52 & 90,48 \\
+\midrule
+MATH-500 & Greedy CoT ($N=1$) & 60,0 & 342,8 & 10,87 & 41,38 & 54,17 \\
+MATH-500 & Standard SC ($N=8$) & 60,0 & 2787,7 & 25,56 & 42,61 & 54,17 \\
+MATH-500 & CaTS (HUANG et al., 2026) & 40,0 & 2300,1 & 20,93 & 42,93 & 70,83 \\
+MATH-500 & LC-SC Fase 3 GPU & 40,0 & 2720,8 & 25,14 & 46,27 & 66,67 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_phase3_learning_curves.pdf}
+\caption{Curvas de aprendizado multi-seed (5-Fold $\times$ 5 seeds) da \texttt{NeuralStoppingPolicy} (1.490 parâmetros, Fase~3).}
+\label{fig:p3_curves}
+\end{figure}
+
+\subsection{Fase 4: Trilhas Reais em Domínio (Replay $n=192$ e GPU Online $n=96$)}
+Com o modelo treinado em domínio sobre trilhas reais de \texttt{Qwen2.5-1.5B-Instruct} (416 questões, \texttt{best\_cal\_loss=0,0137}), o replay pareado em \texttt{holdout} ($n=192$, Tabela~\ref{tab:p4_resumo}) manteve exatamente \textbf{57,81\%} de acurácia para \texttt{sc4}, \texttt{consensus2} e \texttt{gru}, reduzindo tokens em \textbf{14,3\%} (\texttt{consensus2}: 1109,2 tok) e \textbf{14,4\%} (\texttt{gru}: 1108,3 tok) frente a \texttt{sc4} (1294,3 tok), além de reduzir o ECE de $23{,}27\%$ para $20{,}90\%$. No benchmark real em GPU ($n=96$, Peak VRAM 4.087,5~MB, Figura~\ref{fig:p4_gpu}), \texttt{gru} (\textbf{55,21\%}, 20,11\,s/q, \textbf{0,890x}) e \texttt{consensus2} (\textbf{55,21\%}, 19,84\,s/q, \textbf{0,878x}) preservaram 100\% da acurácia de \texttt{sc4\_2x2} (22,60\,s/q), enquanto o lote-4 (\texttt{sc4\_4x1}) reduziu a latência para \textbf{0,547x} (12,37\,s/q) ao custo de queda para 53,12\% (37,50\% no MATH-500).
+
+\begin{table}[t]
+\centering
+\caption{Fase 4 --- Síntese do Replay Pareado ($n=192$) e GPU Online ($n=96$).}
+\label{tab:p4_resumo}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Regime} & \textbf{Método} & \textbf{Acc (\%)} & \textbf{Tok} & \textbf{Econ.} & \textbf{Lat.\ (s)} & \textbf{ECE (\%)} \\
+\midrule
+Replay ($n=192$) & \texttt{sc4} & 57,81 & 1294,3 & 0,0\% & --- & 23,27 \\
+Replay ($n=192$) & \texttt{consensus2} & 57,81 & 1109,2 & 14,3\% & --- & 20,90 \\
+Replay ($n=192$) & \textbf{\texttt{gru}} & \textbf{57,81} & \textbf{1108,3} & \textbf{14,4\%} & --- & \textbf{20,90} \\
+\midrule
+GPU ($n=96$) & \texttt{sc4\_2x2} & 55,21 & 1294,0 & 0,0\% & 22,60 & 25,17 \\
+GPU ($n=96$) & \texttt{sc4\_4x1} & 53,12 & 1264,8 & 2,3\% & 12,37 & 25,65 \\
+GPU ($n=96$) & \texttt{consensus2} & 55,21 & 1138,4 & 12,0\% & 19,84 & 21,37 \\
+GPU ($n=96$) & \textbf{\texttt{gru}} & \textbf{55,21} & \textbf{1137,6} & \textbf{12,1\%} & \textbf{20,11} & \textbf{21,37} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig3_phase4_online_gpu_pareto.pdf}
+\caption{Latência \emph{wall-clock} e acurácia no benchmark real online em GPU da Fase~4 ($n=96$, RTX~3050~6GB).}
+\label{fig:p4_gpu}
+\end{figure}
+
+\subsection{Fase 5: Controlador Inter-Lotes Congelado em 560 Questões Inéditas}
+A Tabela~\ref{tab:p5_replay} e a Figura~\ref{fig:p5_replay} apresentam os resultados do replay pareado em todo o \texttt{holdout} ($n=200$/base $=400$ questões inéditas). O critério congelado \texttt{one\_valid} (SHA-256 \texttt{0956e681...}) economizou \textbf{15,21\%} de tokens no GSM8K frente a \texttt{consensus2} (766,3 vs.\ 903,8 tok; 70,00\% vs.\ 71,50\% Acc; 1 ganho / 4 perdas; limite binomial unilateral de 97,5\% de perda $=5{,}04\%$) e \textbf{6,52\%} no MATH (1223,4 vs.\ 1308,7 tok; \textbf{31,50\%} vs.\ 31,50\% Acc; \textbf{0 perdas} e \textbf{0 ganhos}; limite binomial unilateral de 97,5\% $= \mathbf{1{,}83\%}$).
+
+\begin{table}[t]
+\centering
+\caption{Fase 5 --- Replay pareado em \texttt{holdout} ($n=200$/base, $400$ questões inéditas).}
+\label{tab:p5_replay}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Base} & \textbf{Método} & \textbf{Acc (\%)} & \textbf{Tokens Méd.} & \textbf{Econ.\ vs.\ Cons.} & \textbf{Ganhos / Perdas} \\
+\midrule
+GSM8K & \texttt{sc4\_2x2} & 71,50 & 1162,6 & $-$28,6\% & 0 / 0 \\
+GSM8K & \texttt{sc2} & 63,00 & 580,2 & +35,8\% & 3 / 20 \\
+GSM8K & \texttt{consensus2} & 71,50 & 903,8 & 0,0\% & 0 / 0 \\
+GSM8K & \textbf{\texttt{one\_valid} (Congelado)} & \textbf{70,00} & \textbf{766,3} & \textbf{+15,21\%} & \textbf{1 / 4} \\
+GSM8K & \texttt{phase4\_gru} & 71,50 & 902,7 & +0,1\% & 0 / 0 \\
+\midrule
+MATH & \texttt{sc4\_2x2} & 31,50 & 1408,8 & $-$7,6\% & 0 / 0 \\
+MATH & \texttt{sc2} & 29,50 & 701,5 & +46,4\% & 1 / 5 \\
+MATH & \texttt{consensus2} & 31,50 & 1308,7 & 0,0\% & 0 / 0 \\
+MATH & \textbf{\texttt{one\_valid} (Congelado)} & \textbf{31,50} & \textbf{1223,4} & \textbf{+6,52\%} & \textbf{0 / 0} \\
+MATH & \texttt{phase4\_gru} & 31,50 & 1308,5 & +0,0\% & 0 / 0 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/acuracia_custo_replay.pdf}
+\caption{Fase 5 --- Acurácia vs.\ custo em tokens no replay pareado ($n=400$ questões inéditas).}
+\label{fig:p5_replay}
+\end{figure}
+
+A Figura~\ref{fig:p5_gains} revela por que controladores neurais complexos não superam \texttt{one\_valid}: eventos de recuperação no 2º lote são raros quando a primeira dupla já produz exatamente uma resposta válida (\texttt{one}: apenas 4/44 no GSM8K e 0/25 no MATH).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/ganhos_perdas_segundo_lote.pdf}
+\caption{Fase 5 --- Decomposição de acertos recuperados e perdidos pelo 2º lote segundo o estado da primeira dupla.}
+\label{fig:p5_gains}
+\end{figure}
+
+Na medição real \emph{online} contrabalanceada em GPU (Tabela~\ref{tab:p5_online} e Figura~\ref{fig:p5_online}, $n=48$/base $=96$ questões, RTX~3050~6GB), \texttt{one\_valid} (\texttt{selected}) reduziu a latência frente a \texttt{consensus2} para \textbf{0,86x} no GSM8K (IC~95\% $[0{,}80;\, 0{,}93]$, $15{,}21\text{\,s}$ vs.\ $17{,}61\text{\,s}$, com \textbf{36/48} vs.\ 35/48 acertos) e \textbf{0,93x} no MATH (IC~95\% $[0{,}87;\, 0{,}97]$, $24{,}04\text{\,s}$ vs.\ $25{,}98\text{\,s}$, mantendo \textbf{14/48} acertos). O braço em lote único \texttt{sc4\_4x1} foi ainda mais rápido ($12{,}88\text{\,s}$ e $14{,}04\text{\,s}$, razão $0{,}73\text{x}$ e $0{,}54\text{x}$), porém sofreu \textbf{4 perdas} no MATH ($11/48$ vs.\ $14/48$).
+
+\begin{table}[t]
+\centering
+\caption{Fase 5 --- Medição real \emph{online} em GPU (RTX~3050~6GB, $n=48$/base).}
+\label{tab:p5_online}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Base} & \textbf{Método} & \textbf{Acertos} & \textbf{Tok} & \textbf{Lat.\ (s)} & \textbf{p95 (s)} & \textbf{Razão vs.\ Cons.} & \textbf{VRAM (MiB)} \\
+\midrule
+GSM8K & \texttt{consensus2} & 35/48 & 888,2 & 17,61 & 28,52 & 1,00 [---] & 3004,8 \\
+GSM8K & \texttt{sc4\_2x2} & 35/48 & 1208,2 & 23,81 & 29,00 & 1,35 [1,23--1,50] & 3004,8 \\
+GSM8K & \texttt{sc4\_4x1} & 38/48 & 1194,5 & 12,88 & 15,31 & 0,73 [0,66--0,82] & 3088,5 \\
+GSM8K & \textbf{\texttt{one\_valid}} & \textbf{36/48} & \textbf{761,4} & \textbf{15,21} & \textbf{28,30} & \textbf{0,86 [0,80--0,93]} & \textbf{3004,8} \\
+\midrule
+MATH & \texttt{consensus2} & 14/48 & 1356,2 & 25,98 & 30,69 & 1,00 [---] & 3039,0 \\
+MATH & \texttt{sc4\_2x2} & 14/48 & 1419,6 & 27,12 & 30,20 & 1,04 [1,00--1,10] & 3039,0 \\
+MATH & \texttt{sc4\_4x1} & 11/48 & 1375,2 & 14,04 & 16,05 & 0,54 [0,52--0,57] & 3123,0 \\
+MATH & \textbf{\texttt{one\_valid}} & \textbf{14/48} & \textbf{1259,4} & \textbf{24,04} & \textbf{31,91} & \textbf{0,93 [0,87--0,97]} & \textbf{3039,0} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/latencia_acuracia_online.pdf}
+\caption{Fase 5 --- Latência \emph{wall-clock} vs.\ acurácia na medição real \emph{online} em GPU ($n=96$).}
+\label{fig:p5_online}
+\end{figure}
+
+\clearpage
+\section{Discussão, Trade-Offs Arquiteturais, Limitações e Conclusão}
+
+\subsection{Dois Regimes Distintos de Escalonamento em Tempo de Teste}
+Os resultados consolidados das Fases~1 a~5 revelam uma dicotomia estrutural fundamental para o desenho de sistemas de inferência em SLMs:
+\begin{enumerate}
+  \item \textbf{Regime de Raciocínio Verboso (\texttt{<think>}, Fases 1--2):} Modelos destilados para raciocínio longo produzem centenas de tokens de auto-verificação e sobrecorreção após atingirem a resposta correta. Nesse regime, o \emph{L-Stopping} causal por entropia pré-pico combinado à calibração multi-feature é o mecanismo dominante, elevando a acurácia em até $+24{,}0$ p.p.\ sobre Wu et al.\ (2026) e Huang et al.\ (2026) enquanto corta $\sim$80\% dos tokens.
+  \item \textbf{Regime de SLMs Instruídos Concisos (Fases 4--5):} Modelos como \texttt{Qwen/Qwen2.5-1.5B-Instruct} concentram o delimitador \verb|\boxed{}| apenas no fechamento da cadeia. Consequentemente, a poda intra-trilha oferece ganho marginal sobre \texttt{Consensus-2} ($\sim$0,8 tokens no replay), e a alavanca principal passa a ser o \textbf{controle inter-lotes} (\texttt{one\_valid}, que corta $6{,}52\%$--$15{,}21\%$ adicionais com latência $0{,}86\text{x}$--$0{,}93\text{x}$) e a \textbf{geometria de loteamento} ($2\times 2$ vs.\ $4\times 1$).
+\end{enumerate}
+
+\subsection{Por Que Regras Estruturais Discretas Superam Controladores Parametrizados}
+Na Fase~5, tanto o \texttt{MLP} ($\le 1.362$ parâmetros) quanto a regressão logística não superaram a regra estrutural \texttt{one\_valid} sob seleção pré-registrada. A explicação estatística emerge diretamente da Figura~\ref{fig:p5_gains}: quando o 1º lote gera duas cadeias e apenas uma extrai resposta válida (\texttt{one}), a taxa de recuperação com um 2º lote foi de apenas $4/44$ no GSM8K e $0/25$ no MATH. Com sinal discriminativo esparso no regime de fronteira, controladores contínuos tendem a sobreajustar pequenas flutuações de entropia em \texttt{train}, ao passo que uma regra estrutural discreta preserva integridade estatística com latência de decisão desprezível ($<0{,}1\text{\,ms}$).
+
+\subsection{Limitações e Ameaças à Validade}
+Três limitações delimitam o escopo dos achados:
+\begin{itemize}
+  \item \textbf{Censura de 384 tokens no MATH:} na Fase~5, $503/800$ traços de replay no MATH atingiram o teto de 384 tokens antes de emitir \verb|\boxed{}|, classificando a 1ª dupla como \texttt{none} em $123/200$ questões e limitando a margem de parada precoce de \texttt{one\_valid} para $6{,}52\%$.
+  \item \textbf{Variância de \emph{batching} em GPU única:} o paralelismo $4\times 1$ reduziu o tempo para $0{,}54\text{x}$--$0{,}73\text{x}$ na RTX~3050~6GB, mas introduziu 4 perdas no MATH devido à sensibilidade numérica do decodificador em lote completo.
+  \item \textbf{Escala de modelos:} os experimentos concentraram-se em SLMs de 1,5B em hardware de consumo (6~GB VRAM); a transferência quantitativa para modelos de 7B--14B e orçamentos de 1.024--2.048 tokens permanece aberta.
+\end{itemize}
+
+\subsection{Conclusão e Trabalhos Futuros}
+Este trabalho demonstrou empiricamente, em cinco fases reproduzíveis e auditadas sem vazamento de dados, que o controle conjunto da matriz $N \times L$ supera tanto a votação exaustiva quanto métodos de poda em eixo único de ICLR~2026. Em modelos de raciocínio verboso (\texttt{DeepSeek-R1-Distill-Qwen-1.5B}), o LC-SC com estatísticas limpas pré-pico e calibração multi-feature atinge \textbf{97,0\%} (GSM8K) e \textbf{94,5\%} (MATH-500) com economia de \textbf{80,9\%} e \textbf{77,5\%} de tokens e ECE $\le 2{,}68\%$, superando Wu et al.\ (2026) e Huang et al.\ (2026) em até $+24{,}0$ p.p.\ de acurácia. Em SLMs instruídos concisos avaliados online em GPU local (\texttt{Qwen/Qwen2.5-1.5B-Instruct} na RTX~3050~6GB), a investigação de políticas neurais (Fases~3--4) e de controle inter-lotes pré-registrado (Fase~5, $560$ questões inéditas) mostrou que a regra estrutural congelada \texttt{one\_valid} reduz a latência real ponta a ponta para \textbf{0,86x} (GSM8K) e \textbf{0,93x} (MATH) sem sacrificar acurácia no MATH ($0$ perdas, limite binomial unilateral de $1{,}83\%$).
+
+A síntese das cinco fases estabelece um princípio prático de engenharia para inferência em SLMs: a escolha do mecanismo de economia deve acompanhar a geometria de emissão da resposta do modelo. Modelos que raciocinam por longos blocos de auto-verificação beneficiam-se de poda intra-trilha por entropia, enquanto modelos instruídos concisos maximizam eficiência via parada inter-lotes e controle de \emph{batching}. Como trabalhos futuros, destacam-se: (i) estender o horizonte de geração para 768--1.024 tokens no MATH para eliminar censura de truncamento ($503/800$ traços); (ii) combinar \texttt{one\_valid} adaptativo com \emph{speculative batching} $4\times 1$ para unir economia algorítmica e paralelismo de GPU sem perdas no MATH; e (iii) validar a arquitetura híbrida em SLMs de 3B--7B parâmetros e em benchmarks de código e raciocínio científico.
+
+\section*{Reprodutibilidade e Agradecimentos}
+Todo o código-fonte, suíte de $35$ testes automatizados (\texttt{pytest}), manifestos de divisão deduplicados, logs de auditoria contínua e política congelada por SHA-256 estão disponíveis publicamente em \url{https://github.com/kelvinpaulino014-lgtm/lc-sc-reasoning-overthinking}. Os autores agradecem ao Departamento de Ciência da Computação (CIC), ao PPGI e ao PPMEC da Universidade de Brasília (UnB) pelo suporte institucional à pesquisa.
+
+\begin{thebibliography}{99}
+
+\bibitem{aggarwal2023}
+AGGARWAL, P. et al. Let's Sample Step by Step: Adaptive-Consistency for Efficient Reasoning and Coding with LLMs. In: \emph{Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP)}, 2023.
+
+\bibitem{cobbe2021}
+COBBE, K. et al. Training Verifiers to Solve Math Word Problems. \emph{arXiv preprint arXiv:2110.14168}, 2021.
+
+\bibitem{deepseek2025}
+DEEPSEEK-AI. DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. \emph{arXiv preprint arXiv:2501.12948}, 2025.
+
+\bibitem{feng2026}
+FENG, Y. et al. In-Place Test-Time Training for Mitigating Attention Dilution in Long-Horizon Reasoning. In: \emph{International Conference on Learning Representations (ICLR) -- Oral}, 2026.
+
+\bibitem{guo2017}
+GUO, C. et al. On Calibration of Modern Neural Networks. In: \emph{International Conference on Machine Learning (ICML)}, p. 1321--1330, 2017.
+
+\bibitem{hao2026}
+HAO, S. et al. RL of Thoughts: Navigating Inference-Time Reasoning with Sub-3K Parameter Controllers. In: \emph{International Conference on Learning Representations (ICLR)}, 2026.
+
+\bibitem{hendrycks2021}
+HENDRYCKS, D. et al. Measuring Mathematical Problem Solving With the MATH Dataset. In: \emph{NeurIPS Datasets and Benchmarks Track}, 2021.
+
+\bibitem{huang2026}
+HUANG, Z. et al. CaTS: Calibrated Test-Time Scaling for Efficient Self-Consistency. In: \emph{International Conference on Learning Representations (ICLR)}, 2026.
+
+\bibitem{lightman2024}
+LIGHTMAN, H. et al. Let's Verify Step by Step. In: \emph{International Conference on Learning Representations (ICLR)}, 2024.
+
+\bibitem{wang2023}
+WANG, X. et al. Self-Consistency Improves Chain of Thought Reasoning in Language Models. In: \emph{International Conference on Learning Representations (ICLR)}, 2023.
+
+\bibitem{wei2022}
+WEI, J. et al. Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. In: \emph{Advances in Neural Information Processing Systems (NeurIPS)}, v. 35, 2022.
+
+\bibitem{wu2026}
+WU, J. et al. When More is Less: Understanding Overthinking and Length-Filtered Voting in Reasoning Models. In: \emph{International Conference on Learning Representations (ICLR)}, 2026.
+
+\bibitem{yang2024}
+YANG, A. et al. Qwen2.5 Technical Report. \emph{arXiv preprint arXiv:2412.15115}, 2024.
+
+\end{thebibliography}
+
+\end{document}

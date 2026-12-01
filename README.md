@@ -53,3 +53,13 @@ Projeto_2/
 │   └── 02_Relatorio_de_Testes_e_Validacao.md # <--- Relatório completo dos 31 testes e correções aplicadas
 └── bin/                                  # Compilador LaTeX autocontido (tectonic.exe)
 ```
+
+---
+
+## Fase 5 — Controlador Inter-Lotes e Novo Artigo IEEE (`fase_5/`)
+
+A pasta [`fase_5/`](fase_5/) consolida a entrega mais recente do projeto (Fases 1 a 5):
+
+- **`fase_5/artigo_fase5_ieee/`**: Novo artigo científico padrão IEEE (`artigo_fase5_lc_sc.tex` / `artigo_fase5_lc_sc.pdf`, 8 páginas) cobrindo todas as 5 fases, citações revisadas por pares (ICLR 2026) e discussão aprofundada.
+- **`fase_5/documentacao/`**: Proposta (`10_...`), diário (`11_...`), resultados (`12_Resultados_Fase5.pdf`), acompanhamento consolidado (`06_Acompanhamento_Progressao_Projeto_2.pdf`) e checklist de revisão científica (`13_Checklist_Revisao_Cientifica_Fase5.md`).
+- **`fase_5/resultados_e_figuras/`**: Política congelada (`frozen_policy.json`, SHA-256 `0956e681...68cf42`), relatórios JSON (`replay_summary.json`, `online_analysis.json`, `CLOSED.json`) e figuras vetoriais da Fase 5.

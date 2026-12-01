@@ -1,0 +1,1928 @@
+{
+  "diagnostics": {
+    "new_train": {
+      "gsm8k": {
+        "agree": {
+          "n": 31,
+          "benefit": 0,
+          "harm": 0
+        },
+        "disagree": {
+          "n": 5,
+          "benefit": 1,
+          "harm": 0
+        },
+        "one": {
+          "n": 7,
+          "benefit": 0,
+          "harm": 0
+        },
+        "none": {
+          "n": 5,
+          "benefit": 2,
+          "harm": 0
+        }
+      },
+      "math": {
+        "agree": {
+          "n": 10,
+          "benefit": 0,
+          "harm": 0
+        },
+        "disagree": {
+          "n": 3,
+          "benefit": 0,
+          "harm": 0
+        },
+        "one": {
+          "n": 7,
+          "benefit": 0,
+          "harm": 0
+        },
+        "none": {
+          "n": 28,
+          "benefit": 2,
+          "harm": 0
+        }
+      }
+    },
+    "new_calibration": {
+      "gsm8k": {
+        "agree": {
+          "n": 18,
+          "benefit": 0,
+          "harm": 0
+        },
+        "disagree": {
+          "n": 4,
+          "benefit": 2,
+          "harm": 0
+        },
+        "one": {
+          "n": 8,
+          "benefit": 0,
+          "harm": 0
+        },
+        "none": {
+          "n": 2,
+          "benefit": 1,
+          "harm": 0
+        }
+      },
+      "math": {
+        "agree": {
+          "n": 3,
+          "benefit": 0,
+          "harm": 0
+        },
+        "disagree": {
+          "n": 1,
+          "benefit": 0,
+          "harm": 0
+        },
+        "one": {
+          "n": 4,
+          "benefit": 0,
+          "harm": 0
+        },
+        "none": {
+          "n": 24,
+          "benefit": 2,
+          "harm": 0
+        }
+      }
+    },
+    "phase4": {
+      "gsm8k": {
+        "agree": {
+          "n": 67,
+          "benefit": 0,
+          "harm": 0
+        },
+        "disagree": {
+          "n": 15,
+          "benefit": 3,
+          "harm": 0
+        },
+        "one": {
+          "n": 20,
+          "benefit": 0,
+          "harm": 0
+        },
+        "none": {
+          "n": 10,
+          "benefit": 5,
+          "harm": 0
+        }
+      },
+      "math": {
+        "agree": {
+          "n": 15,
+          "benefit": 0,
+          "harm": 0
+        },
+        "disagree": {
+          "n": 4,
+          "benefit": 0,
+          "harm": 0
+        },
+        "one": {
+          "n": 20,
+          "benefit": 0,
+          "harm": 0
+        },
+        "none": {
+          "n": 73,
+          "benefit": 2,
+          "harm": 0
+        }
+      }
+    }
+  },
+  "selected": {
+    "method": "one_valid"
+  },
+  "selection_reason": "lowest calibration tokens among eligible policies",
+  "oof_cv": [
+    {
+      "family": "logistic",
+      "mode": "new",
+      "regularizer": 0.03,
+      "mean_oof_benefit_logloss": null,
+      "seeds": [],
+      "eligible": false,
+      "can_fit": false
+    },
+    {
+      "family": "logistic",
+      "mode": "new",
+      "regularizer": 0.1,
+      "mean_oof_benefit_logloss": null,
+      "seeds": [],
+      "eligible": false,
+      "can_fit": false
+    },
+    {
+      "family": "logistic",
+      "mode": "new",
+      "regularizer": 0.3,
+      "mean_oof_benefit_logloss": null,
+      "seeds": [],
+      "eligible": false,
+      "can_fit": false
+    },
+    {
+      "family": "logistic",
+      "mode": "new",
+      "regularizer": 1.0,
+      "mean_oof_benefit_logloss": null,
+      "seeds": [],
+      "eligible": false,
+      "can_fit": false
+    },
+    {
+      "family": "logistic",
+      "mode": "new_plus_history",
+      "regularizer": 0.03,
+      "mean_oof_benefit_logloss": null,
+      "seeds": [],
+      "eligible": false,
+      "can_fit": false
+    },
+    {
+      "family": "logistic",
+      "mode": "new_plus_history",
+      "regularizer": 0.1,
+      "mean_oof_benefit_logloss": null,
+      "seeds": [],
+      "eligible": false,
+      "can_fit": false
+    },
+    {
+      "family": "logistic",
+      "mode": "new_plus_history",
+      "regularizer": 0.3,
+      "mean_oof_benefit_logloss": null,
+      "seeds": [],
+      "eligible": false,
+      "can_fit": false
+    },
+    {
+      "family": "logistic",
+      "mode": "new_plus_history",
+      "regularizer": 1.0,
+      "mean_oof_benefit_logloss": null,
+      "seeds": [],
+      "eligible": false,
+      "can_fit": false
+    },
+    {
+      "family": "mlp",
+      "mode": "new",
+      "regularizer": 0.005,
+      "mean_oof_benefit_logloss": null,
+      "seeds": [],
+      "eligible": false,
+      "can_fit": false
+    },
+    {
+      "family": "mlp",
+      "mode": "new",
+      "regularizer": 0.03,
+      "mean_oof_benefit_logloss": null,
+      "seeds": [],
+      "eligible": false,
+      "can_fit": false
+    },
+    {
+      "family": "mlp",
+      "mode": "new_plus_history",
+      "regularizer": 0.005,
+      "mean_oof_benefit_logloss": null,
+      "seeds": [],
+      "eligible": false,
+      "can_fit": false
+    },
+    {
+      "family": "mlp",
+      "mode": "new_plus_history",
+      "regularizer": 0.03,
+      "mean_oof_benefit_logloss": null,
+      "seeds": [],
+      "eligible": false,
+      "can_fit": false
+    }
+  ],
+  "calibration_candidates": [
+    {
+      "spec": {
+        "method": "consensus2"
+      },
+      "feasible": true,
+      "datasets": {
+        "gsm8k": {
+          "n": 32,
+          "correct": 26,
+          "sc4_correct": 26,
+          "losses_vs_consensus": 0,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 835.125
+        },
+        "math": {
+          "n": 32,
+          "correct": 7,
+          "sc4_correct": 7,
+          "losses_vs_consensus": 0,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 1409.21875
+        }
+      },
+      "mean_tokens": 1122.171875,
+      "correct": 33
+    },
+    {
+      "spec": {
+        "method": "one_valid"
+      },
+      "feasible": true,
+      "datasets": {
+        "gsm8k": {
+          "n": 32,
+          "correct": 26,
+          "sc4_correct": 26,
+          "losses_vs_consensus": 0,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 680.5625
+        },
+        "math": {
+          "n": 32,
+          "correct": 7,
+          "sc4_correct": 7,
+          "losses_vs_consensus": 0,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 1336.5625
+        }
+      },
+      "mean_tokens": 1008.5625,
+      "correct": 33
+    },
+    {
+      "spec": {
+        "method": "sc4_2x2"
+      },
+      "feasible": true,
+      "datasets": {
+        "gsm8k": {
+          "n": 32,
+          "correct": 26,
+          "sc4_correct": 26,
+          "losses_vs_consensus": 0,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 1126.0625
+        },
+        "math": {
+          "n": 32,
+          "correct": 7,
+          "sc4_correct": 7,
+          "losses_vs_consensus": 0,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 1468.75
+        }
+      },
+      "mean_tokens": 1297.40625,
+      "correct": 33
+    },
+    {
+      "spec": {
+        "method": "sc2"
+      },
+      "feasible": false,
+      "datasets": {
+        "gsm8k": {
+          "n": 32,
+          "correct": 23,
+          "sc4_correct": 26,
+          "losses_vs_consensus": 3,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 567.90625
+        },
+        "math": {
+          "n": 32,
+          "correct": 5,
+          "sc4_correct": 7,
+          "losses_vs_consensus": 2,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 742.15625
+        }
+      },
+      "mean_tokens": 655.03125,
+      "correct": 28
+    },
+    {
+      "spec": {
+        "method": "confidence",
+        "threshold": -0.5
+      },
+      "feasible": false,
+      "datasets": {
+        "gsm8k": {
+          "n": 32,
+          "correct": 24,
+          "sc4_correct": 26,
+          "losses_vs_consensus": 2,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 614.09375
+        },
+        "math": {
+          "n": 32,
+          "correct": 7,
+          "sc4_correct": 7,
+          "losses_vs_consensus": 0,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 1312.5625
+        }
+      },
+      "mean_tokens": 963.328125,
+      "correct": 31
+    },
+    {
+      "spec": {
+        "method": "confidence",
+        "threshold": -0.35
+      },
+      "feasible": false,
+      "datasets": {
+        "gsm8k": {
+          "n": 32,
+          "correct": 24,
+          "sc4_correct": 26,
+          "losses_vs_consensus": 2,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 614.09375
+        },
+        "math": {
+          "n": 32,
+          "correct": 7,
+          "sc4_correct": 7,
+          "losses_vs_consensus": 0,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 1312.5625
+        }
+      },
+      "mean_tokens": 963.328125,
+      "correct": 31
+    },
+    {
+      "spec": {
+        "method": "confidence",
+        "threshold": -0.25
+      },
+      "feasible": false,
+      "datasets": {
+        "gsm8k": {
+          "n": 32,
+          "correct": 24,
+          "sc4_correct": 26,
+          "losses_vs_consensus": 2,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 614.09375
+        },
+        "math": {
+          "n": 32,
+          "correct": 7,
+          "sc4_correct": 7,
+          "losses_vs_consensus": 0,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 1312.5625
+        }
+      },
+      "mean_tokens": 963.328125,
+      "correct": 31
+    },
+    {
+      "spec": {
+        "method": "confidence",
+        "threshold": -0.18
+      },
+      "feasible": false,
+      "datasets": {
+        "gsm8k": {
+          "n": 32,
+          "correct": 24,
+          "sc4_correct": 26,
+          "losses_vs_consensus": 2,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 626.4375
+        },
+        "math": {
+          "n": 32,
+          "correct": 7,
+          "sc4_correct": 7,
+          "losses_vs_consensus": 0,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 1336.5625
+        }
+      },
+      "mean_tokens": 981.5,
+      "correct": 31
+    },
+    {
+      "spec": {
+        "method": "confidence",
+        "threshold": -0.12
+      },
+      "feasible": false,
+      "datasets": {
+        "gsm8k": {
+          "n": 32,
+          "correct": 24,
+          "sc4_correct": 26,
+          "losses_vs_consensus": 2,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 640.1875
+        },
+        "math": {
+          "n": 32,
+          "correct": 7,
+          "sc4_correct": 7,
+          "losses_vs_consensus": 0,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 1336.5625
+        }
+      },
+      "mean_tokens": 988.375,
+      "correct": 31
+    },
+    {
+      "spec": {
+        "method": "confidence",
+        "threshold": -0.08
+      },
+      "feasible": false,
+      "datasets": {
+        "gsm8k": {
+          "n": 32,
+          "correct": 24,
+          "sc4_correct": 26,
+          "losses_vs_consensus": 2,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 660.1875
+        },
+        "math": {
+          "n": 32,
+          "correct": 7,
+          "sc4_correct": 7,
+          "losses_vs_consensus": 0,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 1359.59375
+        }
+      },
+      "mean_tokens": 1009.890625,
+      "correct": 31
+    },
+    {
+      "spec": {
+        "method": "confidence",
+        "threshold": -0.04
+      },
+      "feasible": false,
+      "datasets": {
+        "gsm8k": {
+          "n": 32,
+          "correct": 24,
+          "sc4_correct": 26,
+          "losses_vs_consensus": 2,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 660.1875
+        },
+        "math": {
+          "n": 32,
+          "correct": 7,
+          "sc4_correct": 7,
+          "losses_vs_consensus": 0,
+          "gains_vs_consensus": 0,
+          "mean_tokens": 1409.21875
+        }
+      },
+      "mean_tokens": 1034.703125,
+      "correct": 31
+    }
+  ],
+  "calibration_prediction_metrics": {
+    "gsm8k": {
+      "logistic": {
+        "benefit": {
+          "n": 30,
+          "events": 2,
+          "prevalence": 0.06666666666666667,
+          "logloss": 0.2708290604388371,
+          "brier": 0.06401954315518271,
+          "prevalence_brier": 0.06351084812623273,
+          "prevalence_logloss": 0.2612517132262102,
+          "average_precision": 0.06666666666666667
+        },
+        "harm": {
+          "n": 30,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172898,
+          "brier": 2.356489772834385e-05,
+          "prevalence_brier": 0.00023668639053254443,
+          "prevalence_logloss": 0.015504186535965197,
+          "average_precision": null
+        }
+      },
+      "logistic_no_vote": {
+        "benefit": {
+          "n": 30,
+          "events": 2,
+          "prevalence": 0.06666666666666667,
+          "logloss": 0.2708290604388371,
+          "brier": 0.06401954315518271,
+          "prevalence_brier": 0.06351084812623273,
+          "prevalence_logloss": 0.2612517132262102,
+          "average_precision": 0.06666666666666667
+        },
+        "harm": {
+          "n": 30,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172898,
+          "brier": 2.356489772834385e-05,
+          "prevalence_brier": 0.00023668639053254443,
+          "prevalence_logloss": 0.015504186535965197,
+          "average_precision": null
+        }
+      },
+      "logistic_no_scores": {
+        "benefit": {
+          "n": 30,
+          "events": 2,
+          "prevalence": 0.06666666666666667,
+          "logloss": 0.2708290604388371,
+          "brier": 0.06401954315518271,
+          "prevalence_brier": 0.06351084812623273,
+          "prevalence_logloss": 0.2612517132262102,
+          "average_precision": 0.06666666666666667
+        },
+        "harm": {
+          "n": 30,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172898,
+          "brier": 2.356489772834385e-05,
+          "prevalence_brier": 0.00023668639053254443,
+          "prevalence_logloss": 0.015504186535965197,
+          "average_precision": null
+        }
+      },
+      "logistic_no_length": {
+        "benefit": {
+          "n": 30,
+          "events": 2,
+          "prevalence": 0.06666666666666667,
+          "logloss": 0.2708290604388371,
+          "brier": 0.06401954315518271,
+          "prevalence_brier": 0.06351084812623273,
+          "prevalence_logloss": 0.2612517132262102,
+          "average_precision": 0.06666666666666667
+        },
+        "harm": {
+          "n": 30,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172898,
+          "brier": 2.356489772834385e-05,
+          "prevalence_brier": 0.00023668639053254443,
+          "prevalence_logloss": 0.015504186535965197,
+          "average_precision": null
+        }
+      },
+      "mlp": {
+        "benefit": {
+          "n": 30,
+          "events": 2,
+          "prevalence": 0.06666666666666667,
+          "logloss": 0.2708290604388371,
+          "brier": 0.06401954315518271,
+          "prevalence_brier": 0.06351084812623273,
+          "prevalence_logloss": 0.2612517132262102,
+          "average_precision": 0.06666666666666667
+        },
+        "harm": {
+          "n": 30,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172898,
+          "brier": 2.356489772834385e-05,
+          "prevalence_brier": 0.00023668639053254443,
+          "prevalence_logloss": 0.015504186535965197,
+          "average_precision": null
+        }
+      },
+      "mlp_no_vote": {
+        "benefit": {
+          "n": 30,
+          "events": 2,
+          "prevalence": 0.06666666666666667,
+          "logloss": 0.2708290604388371,
+          "brier": 0.06401954315518271,
+          "prevalence_brier": 0.06351084812623273,
+          "prevalence_logloss": 0.2612517132262102,
+          "average_precision": 0.06666666666666667
+        },
+        "harm": {
+          "n": 30,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172898,
+          "brier": 2.356489772834385e-05,
+          "prevalence_brier": 0.00023668639053254443,
+          "prevalence_logloss": 0.015504186535965197,
+          "average_precision": null
+        }
+      },
+      "mlp_no_scores": {
+        "benefit": {
+          "n": 30,
+          "events": 2,
+          "prevalence": 0.06666666666666667,
+          "logloss": 0.2708290604388371,
+          "brier": 0.06401954315518271,
+          "prevalence_brier": 0.06351084812623273,
+          "prevalence_logloss": 0.2612517132262102,
+          "average_precision": 0.06666666666666667
+        },
+        "harm": {
+          "n": 30,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172898,
+          "brier": 2.356489772834385e-05,
+          "prevalence_brier": 0.00023668639053254443,
+          "prevalence_logloss": 0.015504186535965197,
+          "average_precision": null
+        }
+      },
+      "mlp_no_length": {
+        "benefit": {
+          "n": 30,
+          "events": 2,
+          "prevalence": 0.06666666666666667,
+          "logloss": 0.2708290604388371,
+          "brier": 0.06401954315518271,
+          "prevalence_brier": 0.06351084812623273,
+          "prevalence_logloss": 0.2612517132262102,
+          "average_precision": 0.06666666666666667
+        },
+        "harm": {
+          "n": 30,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172898,
+          "brier": 2.356489772834385e-05,
+          "prevalence_brier": 0.00023668639053254443,
+          "prevalence_logloss": 0.015504186535965197,
+          "average_precision": null
+        }
+      },
+      "mlp_seed_101": {
+        "benefit": {
+          "n": 30,
+          "events": 2,
+          "prevalence": 0.06666666666666667,
+          "logloss": 0.2708290604388371,
+          "brier": 0.06401954315518271,
+          "prevalence_brier": 0.06351084812623273,
+          "prevalence_logloss": 0.2612517132262102,
+          "average_precision": 0.06666666666666667
+        },
+        "harm": {
+          "n": 30,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172898,
+          "brier": 2.356489772834385e-05,
+          "prevalence_brier": 0.00023668639053254443,
+          "prevalence_logloss": 0.015504186535965197,
+          "average_precision": null
+        }
+      },
+      "mlp_seed_777": {
+        "benefit": {
+          "n": 30,
+          "events": 2,
+          "prevalence": 0.06666666666666667,
+          "logloss": 0.2708290604388371,
+          "brier": 0.06401954315518271,
+          "prevalence_brier": 0.06351084812623273,
+          "prevalence_logloss": 0.2612517132262102,
+          "average_precision": 0.06666666666666667
+        },
+        "harm": {
+          "n": 30,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172898,
+          "brier": 2.356489772834385e-05,
+          "prevalence_brier": 0.00023668639053254443,
+          "prevalence_logloss": 0.015504186535965197,
+          "average_precision": null
+        }
+      },
+      "mlp_seed_999": {
+        "benefit": {
+          "n": 30,
+          "events": 2,
+          "prevalence": 0.06666666666666667,
+          "logloss": 0.2708290604388371,
+          "brier": 0.06401954315518271,
+          "prevalence_brier": 0.06351084812623273,
+          "prevalence_logloss": 0.2612517132262102,
+          "average_precision": 0.06666666666666667
+        },
+        "harm": {
+          "n": 30,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172898,
+          "brier": 2.356489772834385e-05,
+          "prevalence_brier": 0.00023668639053254443,
+          "prevalence_logloss": 0.015504186535965197,
+          "average_precision": null
+        }
+      },
+      "mlp_seed_2026": {
+        "benefit": {
+          "n": 30,
+          "events": 2,
+          "prevalence": 0.06666666666666667,
+          "logloss": 0.2708290604388371,
+          "brier": 0.06401954315518271,
+          "prevalence_brier": 0.06351084812623273,
+          "prevalence_logloss": 0.2612517132262102,
+          "average_precision": 0.06666666666666667
+        },
+        "harm": {
+          "n": 30,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172898,
+          "brier": 2.356489772834385e-05,
+          "prevalence_brier": 0.00023668639053254443,
+          "prevalence_logloss": 0.015504186535965197,
+          "average_precision": null
+        }
+      }
+    },
+    "math": {
+      "logistic": {
+        "benefit": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.024571260730505317,
+          "brier": 0.0005891224432085964,
+          "prevalence_brier": 0.0009467455621301776,
+          "prevalence_logloss": 0.031252543504104426,
+          "average_precision": null
+        },
+        "harm": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172899,
+          "brier": 2.3564897728343855e-05,
+          "prevalence_brier": 0.0002366863905325444,
+          "prevalence_logloss": 0.015504186535965199,
+          "average_precision": null
+        }
+      },
+      "logistic_no_vote": {
+        "benefit": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.024571260730505317,
+          "brier": 0.0005891224432085964,
+          "prevalence_brier": 0.0009467455621301776,
+          "prevalence_logloss": 0.031252543504104426,
+          "average_precision": null
+        },
+        "harm": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172899,
+          "brier": 2.3564897728343855e-05,
+          "prevalence_brier": 0.0002366863905325444,
+          "prevalence_logloss": 0.015504186535965199,
+          "average_precision": null
+        }
+      },
+      "logistic_no_scores": {
+        "benefit": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.024571260730505317,
+          "brier": 0.0005891224432085964,
+          "prevalence_brier": 0.0009467455621301776,
+          "prevalence_logloss": 0.031252543504104426,
+          "average_precision": null
+        },
+        "harm": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172899,
+          "brier": 2.3564897728343855e-05,
+          "prevalence_brier": 0.0002366863905325444,
+          "prevalence_logloss": 0.015504186535965199,
+          "average_precision": null
+        }
+      },
+      "logistic_no_length": {
+        "benefit": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.024571260730505317,
+          "brier": 0.0005891224432085964,
+          "prevalence_brier": 0.0009467455621301776,
+          "prevalence_logloss": 0.031252543504104426,
+          "average_precision": null
+        },
+        "harm": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172899,
+          "brier": 2.3564897728343855e-05,
+          "prevalence_brier": 0.0002366863905325444,
+          "prevalence_logloss": 0.015504186535965199,
+          "average_precision": null
+        }
+      },
+      "mlp": {
+        "benefit": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.024571260730505317,
+          "brier": 0.0005891224432085964,
+          "prevalence_brier": 0.0009467455621301776,
+          "prevalence_logloss": 0.031252543504104426,
+          "average_precision": null
+        },
+        "harm": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172899,
+          "brier": 2.3564897728343855e-05,
+          "prevalence_brier": 0.0002366863905325444,
+          "prevalence_logloss": 0.015504186535965199,
+          "average_precision": null
+        }
+      },
+      "mlp_no_vote": {
+        "benefit": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.024571260730505317,
+          "brier": 0.0005891224432085964,
+          "prevalence_brier": 0.0009467455621301776,
+          "prevalence_logloss": 0.031252543504104426,
+          "average_precision": null
+        },
+        "harm": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172899,
+          "brier": 2.3564897728343855e-05,
+          "prevalence_brier": 0.0002366863905325444,
+          "prevalence_logloss": 0.015504186535965199,
+          "average_precision": null
+        }
+      },
+      "mlp_no_scores": {
+        "benefit": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.024571260730505317,
+          "brier": 0.0005891224432085964,
+          "prevalence_brier": 0.0009467455621301776,
+          "prevalence_logloss": 0.031252543504104426,
+          "average_precision": null
+        },
+        "harm": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172899,
+          "brier": 2.3564897728343855e-05,
+          "prevalence_brier": 0.0002366863905325444,
+          "prevalence_logloss": 0.015504186535965199,
+          "average_precision": null
+        }
+      },
+      "mlp_no_length": {
+        "benefit": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.024571260730505317,
+          "brier": 0.0005891224432085964,
+          "prevalence_brier": 0.0009467455621301776,
+          "prevalence_logloss": 0.031252543504104426,
+          "average_precision": null
+        },
+        "harm": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172899,
+          "brier": 2.3564897728343855e-05,
+          "prevalence_brier": 0.0002366863905325444,
+          "prevalence_logloss": 0.015504186535965199,
+          "average_precision": null
+        }
+      },
+      "mlp_seed_101": {
+        "benefit": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.024571260730505317,
+          "brier": 0.0005891224432085964,
+          "prevalence_brier": 0.0009467455621301776,
+          "prevalence_logloss": 0.031252543504104426,
+          "average_precision": null
+        },
+        "harm": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172899,
+          "brier": 2.3564897728343855e-05,
+          "prevalence_brier": 0.0002366863905325444,
+          "prevalence_logloss": 0.015504186535965199,
+          "average_precision": null
+        }
+      },
+      "mlp_seed_777": {
+        "benefit": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.024571260730505317,
+          "brier": 0.0005891224432085964,
+          "prevalence_brier": 0.0009467455621301776,
+          "prevalence_logloss": 0.031252543504104426,
+          "average_precision": null
+        },
+        "harm": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172899,
+          "brier": 2.3564897728343855e-05,
+          "prevalence_brier": 0.0002366863905325444,
+          "prevalence_logloss": 0.015504186535965199,
+          "average_precision": null
+        }
+      },
+      "mlp_seed_999": {
+        "benefit": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.024571260730505317,
+          "brier": 0.0005891224432085964,
+          "prevalence_brier": 0.0009467455621301776,
+          "prevalence_logloss": 0.031252543504104426,
+          "average_precision": null
+        },
+        "harm": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172899,
+          "brier": 2.3564897728343855e-05,
+          "prevalence_brier": 0.0002366863905325444,
+          "prevalence_logloss": 0.015504186535965199,
+          "average_precision": null
+        }
+      },
+      "mlp_seed_2026": {
+        "benefit": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.024571260730505317,
+          "brier": 0.0005891224432085964,
+          "prevalence_brier": 0.0009467455621301776,
+          "prevalence_logloss": 0.031252543504104426,
+          "average_precision": null
+        },
+        "harm": {
+          "n": 8,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172899,
+          "brier": 2.3564897728343855e-05,
+          "prevalence_brier": 0.0002366863905325444,
+          "prevalence_logloss": 0.015504186535965199,
+          "average_precision": null
+        }
+      }
+    }
+  },
+  "learning_curves": [
+    {
+      "family": "logistic",
+      "seed": 42,
+      "new_fraction": 0.25,
+      "new_questions": 17,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21248486697169325,
+          "brier": 0.050318667763157895,
+          "prevalence_brier": 0.050318667763157895,
+          "prevalence_logloss": 0.21248486697169325,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.006269613013595375,
+          "brier": 3.9062500000000014e-05,
+          "prevalence_brier": 3.9062500000000014e-05,
+          "prevalence_logloss": 0.006269613013595375,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "logistic",
+      "seed": 42,
+      "new_fraction": 0.5,
+      "new_questions": 32,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21458545922147132,
+          "brier": 0.050440386680988186,
+          "prevalence_brier": 0.050440386680988186,
+          "prevalence_logloss": 0.21458545922147132,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.005730674708984982,
+          "brier": 3.265306122448979e-05,
+          "prevalence_brier": 3.265306122448979e-05,
+          "prevalence_logloss": 0.005730674708984982,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "logistic",
+      "seed": 42,
+      "new_fraction": 0.75,
+      "new_questions": 48,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21685879440074962,
+          "brier": 0.05056128712999847,
+          "prevalence_brier": 0.05056128712999847,
+          "prevalence_logloss": 0.21685879440074962,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.0052493558861436765,
+          "brier": 2.7411529289219047e-05,
+          "prevalence_brier": 2.7411529289219047e-05,
+          "prevalence_logloss": 0.0052493558861436765,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "logistic",
+      "seed": 42,
+      "new_fraction": 1.0,
+      "new_questions": 63,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21898531313181988,
+          "brier": 0.05066577037371449,
+          "prevalence_brier": 0.05066577037371449,
+          "prevalence_logloss": 0.21898531313181988,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172898,
+          "brier": 2.356489772834385e-05,
+          "prevalence_brier": 2.356489772834385e-05,
+          "prevalence_logloss": 0.004866189651172898,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 42,
+      "new_fraction": 0.25,
+      "new_questions": 17,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21248486697169325,
+          "brier": 0.050318667763157895,
+          "prevalence_brier": 0.050318667763157895,
+          "prevalence_logloss": 0.21248486697169325,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.006269613013595375,
+          "brier": 3.9062500000000014e-05,
+          "prevalence_brier": 3.9062500000000014e-05,
+          "prevalence_logloss": 0.006269613013595375,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 101,
+      "new_fraction": 0.25,
+      "new_questions": 17,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21248486697169325,
+          "brier": 0.050318667763157895,
+          "prevalence_brier": 0.050318667763157895,
+          "prevalence_logloss": 0.21248486697169325,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.006269613013595375,
+          "brier": 3.9062500000000014e-05,
+          "prevalence_brier": 3.9062500000000014e-05,
+          "prevalence_logloss": 0.006269613013595375,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 777,
+      "new_fraction": 0.25,
+      "new_questions": 17,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21248486697169325,
+          "brier": 0.050318667763157895,
+          "prevalence_brier": 0.050318667763157895,
+          "prevalence_logloss": 0.21248486697169325,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.006269613013595375,
+          "brier": 3.9062500000000014e-05,
+          "prevalence_brier": 3.9062500000000014e-05,
+          "prevalence_logloss": 0.006269613013595375,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 999,
+      "new_fraction": 0.25,
+      "new_questions": 17,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21248486697169325,
+          "brier": 0.050318667763157895,
+          "prevalence_brier": 0.050318667763157895,
+          "prevalence_logloss": 0.21248486697169325,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.006269613013595375,
+          "brier": 3.9062500000000014e-05,
+          "prevalence_brier": 3.9062500000000014e-05,
+          "prevalence_logloss": 0.006269613013595375,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 2026,
+      "new_fraction": 0.25,
+      "new_questions": 17,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21248486697169325,
+          "brier": 0.050318667763157895,
+          "prevalence_brier": 0.050318667763157895,
+          "prevalence_logloss": 0.21248486697169325,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.006269613013595375,
+          "brier": 3.9062500000000014e-05,
+          "prevalence_brier": 3.9062500000000014e-05,
+          "prevalence_logloss": 0.006269613013595375,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 42,
+      "new_fraction": 0.5,
+      "new_questions": 32,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21458545922147132,
+          "brier": 0.050440386680988186,
+          "prevalence_brier": 0.050440386680988186,
+          "prevalence_logloss": 0.21458545922147132,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.005730674708984982,
+          "brier": 3.265306122448979e-05,
+          "prevalence_brier": 3.265306122448979e-05,
+          "prevalence_logloss": 0.005730674708984982,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 101,
+      "new_fraction": 0.5,
+      "new_questions": 32,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21458545922147132,
+          "brier": 0.050440386680988186,
+          "prevalence_brier": 0.050440386680988186,
+          "prevalence_logloss": 0.21458545922147132,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.005730674708984982,
+          "brier": 3.265306122448979e-05,
+          "prevalence_brier": 3.265306122448979e-05,
+          "prevalence_logloss": 0.005730674708984982,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 777,
+      "new_fraction": 0.5,
+      "new_questions": 32,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21458545922147132,
+          "brier": 0.050440386680988186,
+          "prevalence_brier": 0.050440386680988186,
+          "prevalence_logloss": 0.21458545922147132,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.005730674708984982,
+          "brier": 3.265306122448979e-05,
+          "prevalence_brier": 3.265306122448979e-05,
+          "prevalence_logloss": 0.005730674708984982,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 999,
+      "new_fraction": 0.5,
+      "new_questions": 32,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21458545922147132,
+          "brier": 0.050440386680988186,
+          "prevalence_brier": 0.050440386680988186,
+          "prevalence_logloss": 0.21458545922147132,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.005730674708984982,
+          "brier": 3.265306122448979e-05,
+          "prevalence_brier": 3.265306122448979e-05,
+          "prevalence_logloss": 0.005730674708984982,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 2026,
+      "new_fraction": 0.5,
+      "new_questions": 32,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21458545922147132,
+          "brier": 0.050440386680988186,
+          "prevalence_brier": 0.050440386680988186,
+          "prevalence_logloss": 0.21458545922147132,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.005730674708984982,
+          "brier": 3.265306122448979e-05,
+          "prevalence_brier": 3.265306122448979e-05,
+          "prevalence_logloss": 0.005730674708984982,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 42,
+      "new_fraction": 0.75,
+      "new_questions": 48,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21685879440074962,
+          "brier": 0.05056128712999847,
+          "prevalence_brier": 0.05056128712999847,
+          "prevalence_logloss": 0.21685879440074962,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.0052493558861436765,
+          "brier": 2.7411529289219047e-05,
+          "prevalence_brier": 2.7411529289219047e-05,
+          "prevalence_logloss": 0.0052493558861436765,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 101,
+      "new_fraction": 0.75,
+      "new_questions": 48,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21685879440074962,
+          "brier": 0.05056128712999847,
+          "prevalence_brier": 0.05056128712999847,
+          "prevalence_logloss": 0.21685879440074962,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.0052493558861436765,
+          "brier": 2.7411529289219047e-05,
+          "prevalence_brier": 2.7411529289219047e-05,
+          "prevalence_logloss": 0.0052493558861436765,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 777,
+      "new_fraction": 0.75,
+      "new_questions": 48,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21685879440074962,
+          "brier": 0.05056128712999847,
+          "prevalence_brier": 0.05056128712999847,
+          "prevalence_logloss": 0.21685879440074962,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.0052493558861436765,
+          "brier": 2.7411529289219047e-05,
+          "prevalence_brier": 2.7411529289219047e-05,
+          "prevalence_logloss": 0.0052493558861436765,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 999,
+      "new_fraction": 0.75,
+      "new_questions": 48,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21685879440074962,
+          "brier": 0.05056128712999847,
+          "prevalence_brier": 0.05056128712999847,
+          "prevalence_logloss": 0.21685879440074962,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.0052493558861436765,
+          "brier": 2.7411529289219047e-05,
+          "prevalence_brier": 2.7411529289219047e-05,
+          "prevalence_logloss": 0.0052493558861436765,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 2026,
+      "new_fraction": 0.75,
+      "new_questions": 48,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21685879440074962,
+          "brier": 0.05056128712999847,
+          "prevalence_brier": 0.05056128712999847,
+          "prevalence_logloss": 0.21685879440074962,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.0052493558861436765,
+          "brier": 2.7411529289219047e-05,
+          "prevalence_brier": 2.7411529289219047e-05,
+          "prevalence_logloss": 0.0052493558861436765,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 42,
+      "new_fraction": 1.0,
+      "new_questions": 63,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21898531313181988,
+          "brier": 0.05066577037371449,
+          "prevalence_brier": 0.05066577037371449,
+          "prevalence_logloss": 0.21898531313181988,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172898,
+          "brier": 2.356489772834385e-05,
+          "prevalence_brier": 2.356489772834385e-05,
+          "prevalence_logloss": 0.004866189651172898,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 101,
+      "new_fraction": 1.0,
+      "new_questions": 63,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21898531313181988,
+          "brier": 0.05066577037371449,
+          "prevalence_brier": 0.05066577037371449,
+          "prevalence_logloss": 0.21898531313181988,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172898,
+          "brier": 2.356489772834385e-05,
+          "prevalence_brier": 2.356489772834385e-05,
+          "prevalence_logloss": 0.004866189651172898,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 777,
+      "new_fraction": 1.0,
+      "new_questions": 63,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21898531313181988,
+          "brier": 0.05066577037371449,
+          "prevalence_brier": 0.05066577037371449,
+          "prevalence_logloss": 0.21898531313181988,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172898,
+          "brier": 2.356489772834385e-05,
+          "prevalence_brier": 2.356489772834385e-05,
+          "prevalence_logloss": 0.004866189651172898,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 999,
+      "new_fraction": 1.0,
+      "new_questions": 63,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21898531313181988,
+          "brier": 0.05066577037371449,
+          "prevalence_brier": 0.05066577037371449,
+          "prevalence_logloss": 0.21898531313181988,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172898,
+          "brier": 2.356489772834385e-05,
+          "prevalence_brier": 2.356489772834385e-05,
+          "prevalence_logloss": 0.004866189651172898,
+          "average_precision": null
+        }
+      }
+    },
+    {
+      "family": "mlp",
+      "seed": 2026,
+      "new_fraction": 1.0,
+      "new_questions": 63,
+      "historical_questions": 141,
+      "fitted_heads": [
+        false,
+        false
+      ],
+      "calibration": {
+        "benefit": {
+          "n": 38,
+          "events": 2,
+          "prevalence": 0.05263157894736842,
+          "logloss": 0.21898531313181988,
+          "brier": 0.05066577037371449,
+          "prevalence_brier": 0.05066577037371449,
+          "prevalence_logloss": 0.21898531313181988,
+          "average_precision": 0.05263157894736842
+        },
+        "harm": {
+          "n": 38,
+          "events": 0,
+          "prevalence": 0.0,
+          "logloss": 0.004866189651172898,
+          "brier": 2.356489772834385e-05,
+          "prevalence_brier": 2.356489772834385e-05,
+          "prevalence_logloss": 0.004866189651172898,
+          "average_precision": null
+        }
+      }
+    }
+  ],
+  "estimator_fitted_heads": {
+    "logistic": [
+      false,
+      false
+    ],
+    "logistic_no_vote": [
+      false,
+      false
+    ],
+    "logistic_no_scores": [
+      false,
+      false
+    ],
+    "logistic_no_length": [
+      false,
+      false
+    ],
+    "mlp": [
+      false,
+      false
+    ],
+    "mlp_no_vote": [
+      false,
+      false
+    ],
+    "mlp_no_scores": [
+      false,
+      false
+    ],
+    "mlp_no_length": [
+      false,
+      false
+    ]
+  },
+  "learned_models_deployment_eligible": {
+    "logistic": false,
+    "mlp": false
+  },
+  "runtime": {
+    "python": "3.10.11",
+    "torch": "2.5.1+cu121",
+    "sklearn": "1.7.2",
+    "scoring": {
+      "sympy": "1.13.1",
+      "antlr4-python3-runtime": "4.11.1",
+      "scipy": "1.15.3",
+      "numpy": "2.2.6"
+    }
+  }
+}

@@ -30,13 +30,13 @@
   \vspace{-1.0cm}
   \textcolor{unbblue}{\textbf{Acompanhamento Consolidado de Progressão --- Projeto 2}}\\
   \large Length-Calibrated Self-Consistency (LC-SC) vs.\ Referências ICLR 2026\\
-  \normalsize \textcolor{mutedgray}{Etapas 0--1 $\rightarrow$ Fase 1 $\rightarrow$ Fase 2 $\rightarrow$ Fase 3 $\rightarrow$ Fase 4 (Concluída)}
+  \normalsize \textcolor{mutedgray}{Etapas 0--1 $\rightarrow$ Fase 1 $\rightarrow$ Fase 2 $\rightarrow$ Fase 3 $\rightarrow$ Fase 4 $\rightarrow$ Fase 5 (Concluída)}
 }
 \author{
   Kelvin Paulino Buss \\
   \small Programa de Pós-Graduação em Informática (PPGI0034) --- Universidade de Brasília (UnB)
 }
-\date{24 de Novembro de 2026}
+\date{01 de Dezembro de 2026}
 
 \begin{document}
 \maketitle
@@ -65,7 +65,9 @@ Este relatório consolida toda a evolução técnica e experimental do \textbf{P
 \addlinespace
 \textbf{Fase 3} & Política Neural ($<3$K params) + GPU Online & Treinamento PyTorch (\texttt{GRU(6,16)+LayerNorm+MLP}, \textbf{1.490 params}) em 5-Fold CV $\times$ 5 sementes; correção via auditoria de 20\,min (\texttt{\_EXPLICIT\_ANSWER\_CUE\_RE}); benchmark online na RTX~3050~6GB (\texttt{Qwen2.5-1.5B-Instruct}); diagnóstico honesto de \emph{domain shift}. \\
 \addlinespace
-\textbf{Fase 4 (Concluída)} & Trilhas Reais + Replay Pareado + GPU Online & Coleta de \textbf{416 questões} reais (\texttt{Qwen2.5-1.5B-Instruct} FP16, 0 erros); GRU/LogReg causal de 24 tokens (\texttt{best\_cal\_loss=0,0137}); replay pareado ($n=192$): \textbf{57,81\%} Acc com \textbf{$-$14,4\%} tokens; GPU online ($n=96$): \textbf{55,21\%} Acc preservada (\textbf{0,878x--0,890x} latência); \textbf{35/35} no \texttt{pytest}. \\
+\textbf{Fase 4 (Concluída)} & Trilhas Reais + Replay Pareado + GPU Online & Coleta de \textbf{416 questões} reais (\texttt{Qwen2.5-1.5B-Instruct} FP16, 0 erros); GRU/LogReg causal de 24 tokens (\texttt{best\_cal\_loss=0,0137}); replay pareado ($n=192$): \textbf{57,81\%} Acc com \textbf{$-$14,4\%} tokens; GPU online ($n=96$): \textbf{55,21\%} Acc preservada (\textbf{0,878x--0,890x} latência). \\
+\addlinespace
+\textbf{Fase 5 (Concluída)} & Controlador Inter-Lotes + Novo Artigo IEEE & \textbf{560 questões} inéditas deduplicadas; política congelada \texttt{one\_valid} (SHA-256 \texttt{0956e681...68cf42}); replay ($n=400$): \textbf{$-$15,21\%} GSM8K / \textbf{$-$6,52\%} MATH (0 perdas); GPU online ($n=96$): \textbf{0,86x} / \textbf{0,93x} latência; novo artigo IEEE (\texttt{artigo\_fase5\_lc\_sc.pdf}); \textbf{35/35} no \texttt{pytest}. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -91,7 +93,7 @@ As Tabelas~\ref{tab:comp_gsm8k} e~\ref{tab:comp_math} apresentam os resultados c
 \textbf{Método} & \textbf{Acc (\%)} & \textbf{IC 95\% (\%)} & \textbf{Tokens Méd.} & \textbf{Econ.\ vs SC (\%)} & \textbf{$N$ Méd.} & \textbf{ECE (\%)} & \textbf{Brier / ROC-AUC (\%)} \\
 \midrule
 Greedy CoT ($N=1$) & 64,0 & [57,0; 70,51] & 178,4 & 95,0 & 1,00 & 17,86 & 0,1957 / 72,40 \\
-Standard SC (Aula 11, $N=16$) & 75,0 & [69,5; 81,0] & 3537,4 & 0,0 & 16,00 & 20,33 & 0,1635 / 52,33 \\
+Standard SC (Wang et al., 2023, $N=16$) & 75,0 & [69,5; 81,0] & 3537,4 & 0,0 & 16,00 & 20,33 & 0,1635 / 52,33 \\
 Length-Filtered Vote (Wu et al., 2026) & 80,0 & [75,0; 85,01] & 3537,4 & 0,0 & 16,00 & 9,92 & 0,1247 / 82,72 \\
 CaTS (Huang et al., 2026) & 80,0 & [74,49; 85,5] & 2409,2 & 31,9 & 11,09 & 13,46 & 0,1345 / 80,38 \\
 \midrule
@@ -113,7 +115,7 @@ LC-SC Fase 1 (Heurístico) & 85,0 & --- & 1098,3 & 69,0 & 8,79 & 6,60 & --- / 91
 \textbf{Método} & \textbf{Acc (\%)} & \textbf{IC 95\% (\%)} & \textbf{Tokens Méd.} & \textbf{Econ.\ vs SC (\%)} & \textbf{$N$ Méd.} & \textbf{ECE (\%)} & \textbf{Brier / ROC-AUC (\%)} \\
 \midrule
 Greedy CoT ($N=1$) & 57,0 & [50,0; 64,0] & 261,4 & 94,5 & 1,00 & 22,94 & 0,2204 / 78,60 \\
-Standard SC (Aula 11, $N=16$) & 63,5 & [57,0; 71,0] & 4726,2 & 0,0 & 16,00 & 19,83 & 0,2372 / 42,50 \\
+Standard SC (Wang et al., 2023, $N=16$) & 63,5 & [57,0; 71,0] & 4726,2 & 0,0 & 16,00 & 19,83 & 0,2372 / 42,50 \\
 Length-Filtered Vote (Wu et al., 2026) & 70,5 & [64,0; 76,5] & 4726,2 & 0,0 & 16,00 & 15,94 & 0,1863 / 76,85 \\
 CaTS (Huang et al., 2026) & 71,5 & [65,49; 78,5] & 3285,3 & 30,5 & 11,27 & 12,01 & 0,1791 / 74,59 \\
 \midrule
@@ -256,6 +258,30 @@ Para eliminar o \emph{domain shift} observado na Fase~3, a Fase~4 (\texttt{docs/
   \includegraphics[width=\linewidth]{../results/phase4/figures/fig3_phase4_online_gpu_pareto.png}
   \caption{Fase~4: Latência vs.\ acurácia na RTX~3050~6GB ($n=96$).}
   \label{fig:p4_gpu}
+\end{minipage}
+\end{figure}
+
+\section{Fase 5 (Concluída): Controlador Inter-Lotes e GPU Online}
+
+A Fase~5 (\texttt{fase\_5/documentacao/12\_Resultados\_Fase5.pdf}) avaliou o controle inter-lotes sobre \textbf{560 questões} inéditas e deduplicadas entre GSM8K e \texttt{MATH excl.\ MATH-500} (\texttt{train=48}, \texttt{calibration=32}, \texttt{holdout=200} por base; $48$/base online em GPU), congelando a política estrutural \texttt{one\_valid} (SHA-256 \texttt{0956e681...68cf42}) após comparação com MLP ($\le 1.362$ parâmetros) e regressão logística:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Replay Pareado ($n=200$/base, $400$ questões):} no GSM8K, \texttt{one\_valid} obteve \textbf{70,00\%} Acc e \textbf{766,3} tokens (\textbf{$-$15,21\%} vs.\ \texttt{consensus2} 903,8 tok, 1 ganho / 4 perdas, limite binomial 97,5\% $=5{,}04\%$); no MATH, manteve \textbf{31,50\%} Acc (\textbf{1223,4} vs.\ 1308,7 tok, \textbf{$-$6,52\%}, \textbf{0 perdas}, limite binomial 97,5\% $=\mathbf{1{,}83\%}$).
+  \item \textbf{Medição Real Online em GPU ($n=48$/base, RTX~3050~6GB):} no GSM8K, \texttt{one\_valid} atingiu \textbf{36/48} acertos (vs.\ 35/48 \texttt{consensus2}) em \textbf{15,21\,s} vs.\ 17,61\,s (razão \textbf{0,86x}, IC~95\% $[0{,}80;\, 0{,}93]$, 3004,8~MiB); no MATH, manteve \textbf{14/48} acertos em \textbf{24,04\,s} vs.\ 25,98\,s (razão \textbf{0,93x}, IC~95\% $[0{,}87;\, 0{,}97]$, 3039,0~MiB), enquanto \texttt{sc4\_4x1} atingiu 12,88\,s / 14,04\,s ao custo de 4 perdas no MATH.
+  \item \textbf{Auditoria e Novo Artigo IEEE:} 21 inspeções contínuas com 0 alertas, \textbf{35/35 PASSED} no \texttt{pytest} e novo artigo IEEE de 8 páginas em \texttt{fase\_5/artigo\_fase5\_ieee/artigo\_fase5\_lc\_sc.pdf}.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{../results/phase5/figures/acuracia_custo_replay.pdf}
+  \caption{Fase~5: Acurácia vs.\ custo no replay ($n=400$).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{../results/phase5/figures/latencia_acuracia_online.pdf}
+  \caption{Fase~5: Latência vs.\ acurácia em GPU ($n=96$).}
 \end{minipage}
 \end{figure}
 
