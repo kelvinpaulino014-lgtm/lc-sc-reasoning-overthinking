@@ -76,7 +76,7 @@ class TestDeliverablesAndCrossDocConsistency(unittest.TestCase):
 
         self.assertEqual(count_pdf_pages(etapa1_pdf), 1, "A proposta da Etapa 1 (04/11) deve ter EXATA 1 página")
         artigo_pages = count_pdf_pages(artigo_final_pdf)
-        self.assertTrue(6 <= artigo_pages <= 8, f"O artigo IEEE deve ter entre 6 e 8 páginas (atual: {artigo_pages})")
+        self.assertEqual(artigo_pages, 8, f"O artigo IEEE final deve ter EXATAS 8 páginas (atual: {artigo_pages})")
         self.assertEqual(count_pdf_pages(relatorio_final_pdf), 2, "O Relatório de IA final deve ter EXATAS 2 páginas")
         self.assertEqual(count_pdf_pages(relatorio_ia_pdf), 2, "O Relatório de IA deve ter EXATAS 2 páginas")
         self.assertEqual(count_pdf_pages(slides_final_pdf), 4, "A apresentação final deve ter EXATOS 4 slides")
@@ -142,8 +142,23 @@ class TestDeliverablesAndCrossDocConsistency(unittest.TestCase):
         ]:
             self.assertIn(github_url, content, f"URL do GitHub atualizada ausente em {doc_name}")
 
-        for author in ("WU et al., 2026", "HUANG et al., 2026", "HAO et al., 2026", "FENG et al., 2026"):
-            self.assertIn(author, artigo_tex, f"Citação ABNT ({author}) ausente em artigo_fase5_lc_sc.tex")
+        expected_refs = (
+            "WU et al., 2026",
+            "HUANG et al., 2026",
+            "HAO et al., 2026",
+            "FENG et al., 2026",
+            "WANG et al., 2023",
+            "GUO et al., 2017",
+        )
+        body_part, _, bib_part = artigo_tex.partition("\\begin{thebibliography}")
+        for author in expected_refs:
+            self.assertIn(author, body_part, f"Citação ABNT ({author}) ausente no corpo de artigo_fase5_lc_sc.tex")
+
+        bibitems = re.findall(r"\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}", bib_part)
+        self.assertEqual(len(bibitems), 6, f"A bibliografia deve ter EXATAMENTE 6 entradas verificadas (atual: {len(bibitems)}: {bibitems})")
+
+        for removed_ref in ("AGGARWAL", "COBBE", "DEEPSEEK-AI", "HENDRYCKS", "LIGHTMAN", "WEI et al.", "YANG et al."):
+            self.assertNotIn(removed_ref, artigo_tex, f"Referência decorativa removida ({removed_ref}) ainda presente em artigo_fase5_lc_sc.tex")
 
         # Zero citações de aula no artigo final e nos slides
         for doc_name, content in [("artigo_fase5_lc_sc.tex", artigo_tex), ("slides_projeto2.tex", slides_tex)]:
@@ -151,7 +166,6 @@ class TestDeliverablesAndCrossDocConsistency(unittest.TestCase):
                 self.assertNotIn(forbidden, content, f"Citação de sala de aula ({forbidden}) encontrada em {doc_name}")
 
         # Garante que não há citações IEEE numéricas tipo [1], [2] no corpo do artigo
-        body_part = artigo_tex.split("\\begin{thebibliography}")[0]
         numbered_cites = re.findall(r"(?<!\$)(?<!\\)\[[1-9]\d*(?:,\s*[1-9]\d*)*\]", body_part)
         self.assertEqual(len(numbered_cites), 0, f"Citações numéricas não-ABNT encontradas em artigo_fase5_lc_sc.tex: {numbered_cites}")
 
