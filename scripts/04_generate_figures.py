@@ -183,7 +183,10 @@ def plot_fig3_pareto_frontier(bench_results: Dict[str, Any]) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(11.4, 4.3))
 
     style_map = {
-        "Standard SC (Aula 11)": {"color": "#7f7f7f", "marker": "o", "ls": "--", "lw": 1.8},
+        "Standard SC (Aula 11)": {
+            "color": "#7f7f7f", "marker": "o", "ls": "--", "lw": 1.8,
+            "label": "Standard SC (Wang et al., 2023)",
+        },
         "Length-Filtered Vote (Wu et al., 2026)": {"color": "#332288", "marker": "^", "ls": "-.", "lw": 1.9},
         "CaTS (Huang et al., 2026)": {"color": "#ee7733", "marker": "s", "ls": "-", "lw": 2.0},
         "LC-SC (Proposto - N x L Online)": {"color": "#009988", "marker": "D", "ls": "-", "lw": 2.6},
@@ -205,7 +208,7 @@ def plot_fig3_pareto_frontier(bench_results: Dict[str, Any]) -> None:
             xs = [pt["avg_tokens"] for pt in curve_pts]
             ys = [pt["accuracy_pct"] for pt in curve_pts]
             ax.plot(
-                xs, ys, label=method_name, color=st["color"],
+                xs, ys, label=st.get("label", method_name), color=st["color"],
                 marker=st["marker"], linestyle=st["ls"], linewidth=st["lw"], markersize=6
             )
 

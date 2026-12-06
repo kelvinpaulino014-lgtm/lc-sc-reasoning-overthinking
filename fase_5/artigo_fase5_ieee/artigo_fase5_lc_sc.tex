@@ -359,6 +359,28 @@ Os experimentos reais em \texttt{Qwen/Qwen2.5-1.5B-Instruct} (Fases~4 e~5) suste
   \item \textbf{Efeito da Geometria de Lotes na Latência:} frente a \texttt{consensus2}, \texttt{one\_valid} reduziu a latência média online para $0{,}86\text{x}$ (\texttt{GSM8K}) e $0{,}93\text{x}$ (\texttt{MATH}), enquanto o lote único \texttt{sc4\_4x1} atingiu a menor latência absoluta ($12{,}88\text{\,s}$/$14{,}04\text{\,s}$) por paralelismo completo, porém sem possibilidade de parada antecipada e com saldo negativo no \texttt{MATH} ($11/48$).
 \end{enumerate}
 
+O contraste entre as Fases~1--3 (simulação) e as Fases~4--5 (GPU real) evidencia a importância da validação em modelo real: no simulador analítico com orçamentos longos, a redução de verbosidade elevava simultaneamente a acurácia ($+3{,}4\%$ no \texttt{GSM8K} e $+3{,}8\%$ no \texttt{MATH-500}) ao evitar degradação por \emph{overthinking} (WU et al., 2026); já em \texttt{Qwen/Qwen2.5-1.5B-Instruct} sob teto de $384$ tokens, o gargalo deslocou-se da verbosidade excessiva para a censura de raciocínios incompletos e a emissão terminal da resposta. A Tabela~\ref{tab:sintese_5fases} consolida essa transição metodológica ao longo das cinco fases do projeto.
+
+\begin{table}[t]
+\centering
+\caption{Síntese Metodológica e Empírica das Fases~1 a~5.}
+\label{tab:sintese_5fases}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}p{1.4cm}p{1.6cm}p{2.7cm}p{2.7cm}@{}}
+\toprule
+\textbf{Fase} & \textbf{Ambiente} & \textbf{Mecanismo Avaliado} & \textbf{Achado Principal} \\
+\midrule
+Fase~1 & Simulador & Varredura $N$ e comprimento & Curva em U invertido ($N=16$) \\
+Fase~2 & Simulador & Controle $N\times L$ calibrado & $-65{,}4\%$ / $-59{,}6\%$ tok; $+3{,}4\%$ / $+3{,}8\%$ acc \\
+Fase~3 & Simulador & Controlador neural leve & Convergência em $14$ épocas \\
+Fase~4 & GPU ($n=220$) & \texttt{GRU} intratrilha ($24$ tok) & $\sim 0{,}8$--$0{,}9$ tok; ECE $7{,}83\%$ online \\
+Fase~5 & GPU ($n=200/48$) & \texttt{one\_valid} (\texttt{0956e681}) & \textbf{0,86x} / \textbf{0,93x} latência; $0$ perdas MATH \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 \begin{table}[t]
 \centering
 \caption{Comparação de Trade-Offs Arquiteturais nas Fases Reais (3--5) em \texttt{Qwen2.5-1.5B-Instruct}.}
@@ -383,17 +405,24 @@ A condução das cinco fases destacou três lições práticas de engenharia exp
 \begin{itemize}
   \item \textbf{Inelegibilidade de Políticas Aprendidas sob Eventos Raros:} na Fase~5, embora o vetor \texttt{FEATURE\_NAMES} tenha $24$ atributos informativos, a baixa frequência de recuperação no 2º lote impediu que \texttt{LogisticRegression} e \texttt{MLP} atingissem $5$ eventos minoritários no treino novo, reforçando a necessidade de critérios prévios de elegibilidade para evitar sobreajuste.
   \item \textbf{Sensibilidade a Fins de Linha e Dependências em Windows:} uma auditoria de reprodutibilidade detectou que \texttt{core.autocrlf=true} alterava hashes SHA-256 de manifestos LF e de \texttt{src/phase5\_policy.py}, e que o avaliador simbólico dependia de \texttt{antlr4-python3-runtime==4.11.1}. A fixação explícita de \texttt{eol=lf} em \texttt{.gitattributes} e a instalação nativa do runtime restauraram integralmente \texttt{load\_frozen} e a reprodução exata do replay sem regenerar hashes.
-  \item \textbf{Auditoria de Métricas de Calibração:} a correção da ordem de argumentos em \texttt{compute\_ece} revelou calibração substancialmente melhor na Fase~4 ($7{,}83\%$ online e $11{,}93\%$ replay para \texttt{gru}/\texttt{consensus2}), confirmando que erros de chamada em métricas auxiliares podem distorcer diagnósticos de \emph{domain shift}.
+  \item \textbf{Contraste Estrutural entre \texttt{one\_valid} e \texttt{consensus2}:} a decomposição do primeiro lote (Tabela~VII) explica o ganho de eficiência da política congelada: no \texttt{MATH}, $123/200$ questões iniciam no estado \texttt{none} e apenas $27/200$ em \texttt{one}, permitindo que \texttt{one\_valid} encerre imediatamente casos com única resposta extraível sem sacrificar acurácia ($0$ perdas no replay), ao passo que no \texttt{GSM8K} ($115/200$ em \texttt{agree}, $58/200$ em \texttt{one}) a parada antecipada sobre resposta isolada expôs $4$ casos de erro evitável pelo 2º lote.
+  \item \textbf{Auditoria de Métricas de Calibração:} a correção da ordem de argumentos em \texttt{compute\_ece} revelou calibração substancialmente melhor na Fase~4 ($7{,}83\%$ online e $11{,}93\%$ replay para \texttt{gru}/\texttt{consensus2}), confirmando que erros de chamada em métricas auxiliares podem distorcer diagnósticos de \emph{domain shift} e de confiabilidade probabilística discutidos por (GUO et al., 2017) e (HUANG et al., 2026).
 \end{itemize}
 
-\clearpage
 \subsection{Limitações e Ameaças à Validade}
-As conclusões restringem-se a \texttt{Qwen/Qwen2.5-1.5B-Instruct} (FP16) sob teto de $384$ tokens em GPU única de $6$\,GB. A censura substancial no \texttt{MATH} ($561/800$ trilhas no teto de $384$ tokens; $556$ sem candidata válida) impede extrapolar o comportamento para horizontes de $768$--$1.024$ tokens ou outros modelos sem coleta própria. Ademais, o subconjunto online da Fase~5 ($48$ questões/base) pertence ao mesmo \emph{holdout}, medindo latência real e não constituindo replicação independente de acurácia.
+As conclusões restringem-se a \texttt{Qwen/Qwen2.5-1.5B-Instruct} (FP16) sob teto de $384$ tokens em GPU única de $6$\,GB. Três ameaças principais delimitam a generalização dos resultados:
+\begin{enumerate}
+  \item \textbf{Censura por Orçamento de Geração:} a truncagem substancial no \texttt{MATH} ($561/800$ trilhas no teto de $384$ tokens; $556$ sem candidata válida; $548$ sem \texttt{\textbackslash boxed\{\}}) impede extrapolar o comportamento para horizontes de $768$--$1.024$ tokens ou outros modelos sem coleta própria, além de limitar o ganho potencial de \emph{length-filtered voting} (WU et al., 2026) quando a maioria das trilhas falha antes de concluir.
+  \item \textbf{Escala do Modelo e Hardware:} os experimentos reais executaram um único modelo compacto ($1{,}5$\,B parâmetros em FP16) em GPU local de $6$\,GB de VRAM; modelos maiores ou ajustados por aprendizado por reforço em tempo de inferência (HAO et al., 2026; FENG et al., 2026) podem exibir sinais intratrilha mais precoces e taxas distintas de recuperação no 2º lote.
+  \item \textbf{Tamanho Amostral e \emph{Holdout} Compartilhado:} o subconjunto online da Fase~5 ($48$ questões/base) pertence ao mesmo \emph{holdout} do replay ($n=200$/base), medindo latência real em operação (\emph{wall-clock} incluindo variância de cauda $p95$) e não constituindo replicação independente de acurácia. No \texttt{GSM8K}, a amostra de $200$ questões produziu limite superior binomial de $5{,}04\%$ ($4$ perdas, $1$ ganho), acima da margem conservadora de $2{,}00\%$.
+  \item \textbf{Resolução Temporal e Extrator Simbólico:} a inspeção intratrilha da Fase~4 operou em marcos discretos de $w=24$ tokens ($p90$ de $3$ e $1$ tokens do fim; máximo de $15$ e $17$), enquanto a equivalência simbólica no \texttt{MATH} depende estritamente do parser em \texttt{antlr4-python3-runtime==4.11.1}, exigindo fixação de ambiente para reprodutibilidade bit a bit.
+\end{enumerate}
+Em síntese operacional, para implantação imediata de \texttt{Qwen/Qwen2.5-1.5B-Instruct} em GPU de $6$\,GB sob teto de $384$ tokens, recomenda-se \texttt{one\_valid} quando a prioridade é reduzir latência média preservando acurácia em tarefas com alta taxa de truncamento como o \texttt{MATH}, e \texttt{consensus2} quando se exige margem binomial $<2{,}00\%$ no \texttt{GSM8K}.
 
 \subsection{Conclusão e Trabalhos Futuros}
-Sob restrições reais de hardware ($6$\,GB de VRAM) e orçamento de $384$ tokens em \texttt{Qwen/Qwen2.5-1.5B-Instruct}, a regra estrutural simples \texttt{one\_valid} congelada via SHA-256 mostrou-se mais robusta e aplicável do que controladores neurais ou lineares que não atingiram elegibilidade estatística pelo baixo volume de eventos minoritários. Em termos práticos, \texttt{one\_valid} reduziu a latência média ponta a ponta frente a \texttt{consensus2} para \textbf{0,86x} no \texttt{GSM8K} e \textbf{0,93x} no \texttt{MATH}, preservando integralmente a acurácia no \texttt{MATH} ($63/200$ no replay com $0$ perdas e limite binomial de $1{,}83\% < 2{,}00\%$; $14/48$ online), ao passo que no \texttt{GSM8K} atingiu $36/48$ online mas registrou $4$ perdas e $1$ ganho no replay ($5{,}04\% > 2{,}00\%$).
+Retomando as três questões de pesquisa sob restrições reais de hardware ($6$\,GB de VRAM) e orçamento de $384$ tokens em \texttt{Qwen/Qwen2.5-1.5B-Instruct}: (i) para \textbf{QP1}, a regra estrutural \texttt{one\_valid} congelada via SHA-256 mostrou-se mais robusta e aplicável do que controladores neurais (\texttt{MLP}) ou lineares (\texttt{LogisticRegression}) que não atingiram elegibilidade estatística ($<5$ eventos minoritários); (ii) para \textbf{QP2}, o controle por lote com \texttt{one\_valid} reduziu a latência média ponta a ponta frente à agregação padrão inspirada em (WANG et al., 2023) (\texttt{consensus2}) para \textbf{0,86x} no \texttt{GSM8K} e \textbf{0,93x} no \texttt{MATH}, preservando integralmente a acurácia no \texttt{MATH} ($63/200$ no replay com $0$ perdas e limite binomial de $1{,}83\% < 2{,}00\%$; $14/48$ online), ao passo que no \texttt{GSM8K} atingiu $36/48$ online mas registrou $4$ perdas e $1$ ganho no replay ($5{,}04\% > 2{,}00\%$); e (iii) para \textbf{QP3}, a calibração pós-auditoria (GUO et al., 2017; HUANG et al., 2026) manteve ECE de $7{,}83\%$ online e $11{,}93\%$ em replay na Fase~4, enquanto a poda intratrilha da \texttt{GRU} permaneceu restrita pela emissão terminal de \texttt{\textbackslash boxed\{\}}.
 
-Como trabalhos futuros diretamente motivados pelas medições deste estudo, destacam-se: (i) conduzir análise de sensibilidade com teto de $768$ tokens no \texttt{MATH} para quantificar quantas das $561/800$ trilhas censuradas em $384$ tokens passam a emitir \texttt{\textbackslash boxed\{\}} válido; (ii) investigar políticas híbridas de loteamento adaptativo que combinem o paralelismo do braço $4\times 1$ com critérios de parada em modelos nativamente verbosos executados em GPU real; e (iii) replicar a avaliação online de \texttt{one\_valid} em amostras independentes maiores de \texttt{GSM8K} e \texttt{MATH} para estreitar os intervalos de confiança da cauda $p95$.
+Como trabalhos futuros diretamente motivados pelas medições deste estudo, destacam-se: (i) conduzir análise de sensibilidade com teto de $768$ tokens no \texttt{MATH} para quantificar quantas das $561/800$ trilhas censuradas em $384$ tokens passam a emitir \texttt{\textbackslash boxed\{\}} válido; (ii) investigar políticas híbridas de loteamento adaptativo inspiradas em controle dinâmico de raciocínio (HAO et al., 2026) e adaptação em tempo de teste (FENG et al., 2026), combinando o paralelismo do braço $4\times 1$ com critérios de parada em modelos nativamente verbosos executados em GPU real; e (iii) replicar a avaliação online de \texttt{one\_valid} em amostras independentes maiores de \texttt{GSM8K} e \texttt{MATH} para estreitar os intervalos de confiança da cauda $p95$.
 
 \section*{Reprodutibilidade e Agradecimentos}
 Código-fonte, manifestos LF, política congelada (\texttt{0956e681...68cf42}) e suíte de testes estão disponíveis em \url{https://github.com/kelvinpaulino014-lgtm/lc-sc-reasoning-overthinking}. Os autores agradecem ao CIC, PPGI e PPMEC da Universidade de Brasília (UnB).
