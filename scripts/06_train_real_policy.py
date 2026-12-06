@@ -471,7 +471,7 @@ def main() -> None:
 
             acc_m, acc_lo, acc_hi = bootstrap_ci(corrs, n_boot=2000, seed=42)
             tok_m, tok_lo, tok_hi = bootstrap_ci(toks, n_boot=2000, seed=42)
-            ece_v = compute_ece(np.array(corrs, dtype=float), np.clip(np.array(confs), 0.01, 0.99), n_bins=8)
+            ece_v = compute_ece(np.clip(np.array(confs), 0.01, 0.99), np.array(corrs, dtype=float), n_bins=8)
             brier_v = float(brier_score_loss(corrs, np.clip(confs, 0.01, 0.99)))
             try:
                 auc_v = float(roc_auc_score(corrs, confs)) * 100.0 if len(set(corrs)) > 1 else 50.0

@@ -7,7 +7,6 @@
 \usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage{url}
-\usepackage{tikz}
 
 \usetheme{Madrid}
 \usecolortheme{whale}
@@ -19,7 +18,7 @@
     \usebeamerfont{author in head/foot}Kelvin R. P. Buss (UnB / PPGI0034)
   \end{beamercolorbox}%
   \begin{beamercolorbox}[wd=.45\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
-    \usebeamerfont{title in head/foot}LC-SC: Controle Dinâmico de Overthinking em CoT
+    \usebeamerfont{title in head/foot}Controle Dinâmico de Orçamento N x L em SLMs
   \end{beamercolorbox}%
   \begin{beamercolorbox}[wd=.20\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
     \usebeamerfont{date in head/foot}Slide \insertframenumber{} / \inserttotalframenumber\hspace*{2ex}
@@ -39,35 +38,34 @@
 \begin{document}
 
 % ==============================================================================
-% SLIDE 1 / 4: TÍTULO, PERGUNTA DE PESQUISA E OS 4 ARTIGOS DO ICLR 2026
+% SLIDE 1 / 4: CONTEXTO, PERGUNTA DE PESQUISA E LITERATURA ICLR 2026
 % ==============================================================================
-\begin{frame}{1. Contexto, Pergunta de Pesquisa e Base Científica (ICLR 2026)}
+\begin{frame}{1. Problema, Pergunta de Pesquisa e Base Científica (ICLR 2026)}
 \vspace{-4pt}
-\begin{block}{\small Controle Dinâmico de ``Overthinking'' em LLMs via Parada Precoce Calibrada por Entropia em CoT}
+\begin{block}{\small Controle de Orçamento em Tempo de Teste ($N \times L$) em SLMs de 1,5B em GPU Local}
 \scriptsize \textbf{Autor:} Kelvin Rafael Paulino Buss (\texttt{kelvin.buss@aluno.unb.br}) \quad|\quad \textbf{Docente:} Prof. Dr. Díbio Leandro Borges (PPGI0034 -- UnB 2026/2)\\
-\textbf{Pergunta de Pesquisa:} \textit{É possível mitigar a degradação de acurácia por excesso de tokens (``overthinking'') em Small Language Models (1.5B) combinando orçamento adaptativo de amostragem ($N$) com truncamento dinâmico online do comprimento ($L$) guiado por entropia?}
+\textbf{Pergunta:} \textit{Quando e como a parada precoce intratrilha ($L$) ou inter-lotes ($N$) reduz custo e latência real em \texttt{Qwen2.5-1.5B-Instruct} (RTX 3050 6\,GB) sem perda de acurácia acima de 2\,p.p.?}
 \end{block}
 \vspace{-4pt}
 \begin{columns}[T]
-\begin{column}{0.52\textwidth}
-\begin{exampleblock}{\footnotesize Os 4 Artigos Base do ICLR 2026 (Formato ABNT)}
+\begin{column}{0.53\textwidth}
+\begin{exampleblock}{\footnotesize Os 4 Artigos Base do ICLR 2026 (Revisados por Pares)}
 \tiny
 \begin{enumerate}
-    \item \textbf{(WU et al., 2026)} \textit{When More is Less: Understanding Chain-of-Thought Length in LLMs}. Prova que a acurácia vs. comprimento $L$ segue uma \textbf{curva em U invertido}. Limite: o \textit{Length-Filtered Vote} atua apenas \textit{post-hoc} (gasta todos os tokens).
-    \item \textbf{(HUANG et al., 2026)} \textit{CaTS: Calibrated Test-Time Scaling for Efficient LLM Reasoning}. Faz parada precoce no número de amostras $N$. Limite: não controla $L_i$ e sofre queda de AUC (64,31\% $\to$ 55,57\%) em trilhas longas de SLMs 1.5B.
-    \item \textbf{(HAO et al., 2026)} \textit{RL of Thoughts: Navigating LLM Reasoning with Inference-time RL}. Demonstra a \textbf{sobrecorreção (\textit{over-correction})} em passos extras de revisão.
-    \item \textbf{(FENG et al., 2026)} \textit{In-Place Test-Time Training} (Oral). Evidencia diluição de atenção em contextos extensos de inferência.
+    \item \textbf{(WU et al., 2026)} \textit{When More is Less: Understanding Chain-of-Thought Length in LLMs}. Curva em U invertido em $L$; filtragem \textit{post-hoc} ainda gera 100\% dos tokens.
+    \item \textbf{(HUANG et al., 2026)} \textit{CaTS: Calibrated Test-Time Scaling for Efficient LLM Reasoning}. Para no eixo $N$ por confiança calibrada.
+    \item \textbf{(HAO et al., 2026)} \textit{RL of Thoughts: Navigating LLM Reasoning with Inference-time RL}. Navegador compacto em inferência.
+    \item \textbf{(FENG et al., 2026)} \textit{In-Place Test-Time Training} (Oral). Diluição de atenção e adaptação interna em contexto longo.
 \end{enumerate}
 \end{exampleblock}
 \end{column}
-\begin{column}{0.46\textwidth}
-\begin{alertblock}{\footnotesize Lacuna Científica e Oportunidade}
+\begin{column}{0.45\textwidth}
+\begin{alertblock}{\footnotesize Evolução Metodológica (Fases 1--5)}
 \scriptsize
 \begin{itemize}
-    \item \textbf{Self-Consistency (Aula 11, Slide 17):} Custo fixo elevado ($N_{\max} \times L_{\max}$).
-    \item \textbf{Wu et al. (2026):} Filtra $L$ apenas \textit{depois} de gerar 100\% dos tokens.
-    \item \textbf{Huang et al. (2026):} Controla $N$, mas ignora o \textit{overthinking} dentro de $L_i$.
-    \item \textbf{Nossa Proposta (LC-SC):} Controle conjunto e \textbf{online} da matriz $\mathbf{N \times L}$ guiado por entropia de Shannon!
+    \item \textbf{Fases 1--2 (Simulação Ancorada):} Desenvolvimento exploratório do LC-SC ($L$-Stopping por entropia + $N$-Stopping) em trilhas simuladas.
+    \item \textbf{Fase 3 (Piloto GRU):} Política de 1.490 params; revelou descompasso ao rodar online em GPU.
+    \item \textbf{Fases 4--5 (Evidência Real em GPU):} 416 + 560 questões inéditas em \texttt{Qwen2.5-1.5B-Instruct} (RTX 3050 6\,GB), protocolo versionado e congelamento SHA-256.
 \end{itemize}
 \end{alertblock}
 \end{column}
@@ -75,93 +73,93 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 2 / 4: METODOLOGIA E INOVAÇÃO PROPOSTA (O QUÊ E POR QUÊ)
+% SLIDE 2 / 4: DESCOBERTA DA FASE 4 E CONTROLADOR INTER-LOTES DA FASE 5
 % ==============================================================================
-\begin{frame}{2. A Inovação Proposta: Length-Calibrated Self-Consistency (LC-SC)}
+\begin{frame}{2. Do Sinal Intratrilha (Fase 4) ao Controlador Inter-Lotes (Fase 5)}
 \vspace{-4pt}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
-\begin{block}{\footnotesize QUAL é a Inovação e POR QUE Funciona}
+\begin{block}{\footnotesize Por Que Mudar de Intratrilha para Inter-Lotes?}
 \scriptsize
-O decodificador \textbf{LC-SC} atua em 3 estágios integrados (calibrados estritamente no split de validação sem \textit{data leakage}):
-\begin{enumerate}
-    \item \textbf{$L$-Stopping Online (Poda Intratrilha):} Rastreia a entropia de Shannon $H_t = -\sum_{v} p_t(v)\log p_t(v)$. Se $\bar{H}_k(t) > \tau_H$ após $L_{\min}$ e uma resposta intermediária válida já foi obtida, trunca a trilha em $t_{\text{stop}}$ antes da \textit{sobrecorreção}.
-    \item \textbf{Votação Calibrada com Penalização de Comprimento:}
-    $$w_i = \hat{c}_i \cdot \exp\left(-\lambda \frac{\max(0, L_i - L^*)}{\sigma_L}\right)$$
-    \item \textbf{$N$-Stopping Calibrado (Consenso Precoce):} Encerra a amostragem em $N_{\text{adap}} \le N_{\max}$ quando $\max_a W(a) / \sum_b W(b) \ge \gamma$.
-\end{enumerate}
+\begin{itemize}
+    \item \textbf{Achado da Fase 4 (416 questões, 1.664 continuações):} No \texttt{Qwen2.5-1.5B-Instruct}, \texttt{\textbackslash boxed\{\}} só é detectado nos marcos de 24 tokens a \textbf{$\le 24$ tokens do fim} (mediana = 0 tokens).
+    \item Logo, a GRU intratrilha economizou apenas $\sim$0,9 token frente ao \texttt{consensus2} (57,81\% replay; 55,21\% online).
+    \item \textbf{Protocolo da Fase 5 (560 questões inéditas):} GSM8K e \texttt{MATH excl. MATH-500} (48 treino / 32 calibração / 200 \textit{holdout} por base).
+    \item \texttt{LogReg} e \texttt{MLP} ($\le 1.362$ params) ficaram \textbf{inelegíveis} pela escassez de eventos minoritários $\Rightarrow$ regra discreta \textbf{\texttt{one\_valid}} congelada via SHA-256 (\texttt{0956e681...}).
+\end{itemize}
 \end{block}
 \end{column}
 \begin{column}{0.50\textwidth}
 \centering
-\includegraphics[width=0.98\linewidth]{../artigo_ieee/figures/fig2_entropy_dynamics_overthinking.pdf}
+\includegraphics[width=0.98\linewidth]{../fase_5/resultados_e_figuras/figures/ganhos_perdas_segundo_lote.pdf}
 \vspace{-4pt}
-{\tiny \textbf{Fig. 2:} Assinatura de entropia intratrilha medida em GPU (RTX 3050) no GSM8K: o pico $\bar{H}_k > \tau_H$ identifica o início da hesitação circular e aciona o $L$-Stopping online.}
+{\tiny \textbf{Fig. 1:} Decomposição de ganhos e perdas do 2º lote na Fase 5: eventos de recuperação quando o 1º lote tem uma resposta válida (\texttt{one}) são raros (4/44 no GSM8K; 0/25 no MATH).}
 \end{column}
 \end{columns}
 \end{frame}
 
 % ==============================================================================
-% SLIDE 3 / 4: COMO OBSERVAR A INOVAÇÃO — CURVA U INVERTIDO E FRONTEIRA DE PARETO
+% SLIDE 3 / 4: RESULTADOS DE REPLAY PAREADO E MEDIÇÃO REAL EM GPU (FASE 5)
 % ==============================================================================
-\begin{frame}{3. Resultados: Curva em U Invertido e Fronteira de Pareto ($N \times L$)}
+\begin{frame}{3. Resultados Reais da Fase 5: Replay ($n=400$) e GPU Online ($n=96$)}
 \vspace{-4pt}
 \begin{columns}[T]
 \begin{column}{0.49\textwidth}
 \centering
-\includegraphics[width=0.99\linewidth]{../artigo_ieee/figures/fig1_inverted_u_curve.pdf}
+\includegraphics[width=0.97\linewidth]{../fase_5/resultados_e_figuras/figures/acuracia_custo_replay.pdf}
 \vspace{-4pt}
-{\tiny \textbf{Fig. 1:} Reprodução empírica da curva em U invertido (WU et al., 2026) no GSM8K e MATH-500 e recuperação da acurácia pré-sobrecorreção pelo $L$-Stopping.}
+{\tiny \textbf{Fig. 2:} Replay pareado ($n=200$/base). MATH: \textbf{63/200 (31,50\%)}, 0 perdas, $-$6,52\% tokens, limite binomial 97,5\% = \textbf{1,83\% $<$ 2\,p.p.} GSM8K: 140/200 vs 143/200 ($-$1,5\,p.p.), $-$15,21\% tokens, limite = 5,04\%.}
 \end{column}
 \begin{column}{0.49\textwidth}
 \centering
-\includegraphics[width=0.99\linewidth]{../artigo_ieee/figures/fig3_pareto_frontier_acc_vs_tokens.pdf}
+\includegraphics[width=0.97\linewidth]{../fase_5/resultados_e_figuras/figures/latencia_acuracia_online.pdf}
 \vspace{-4pt}
-{\tiny \textbf{Fig. 3:} Fronteira de Pareto (Acurácia vs. Tokens/Questão): o \textbf{LC-SC} domina o Standard SC, o LFV de Wu et al. (2026) e o CaTS de Huang et al. (2026).}
+{\tiny \textbf{Fig. 3:} GPU RTX 3050 6\,GB ($n=48$/base). \texttt{one\_valid} vs \texttt{consensus2}: GSM8K \textbf{36/48 vs 35/48} em \textbf{15,21s vs 17,61s} (razão \textbf{0,86}); MATH \textbf{14/48 vs 14/48} em \textbf{24,04s vs 25,98s} (razão \textbf{0,93}).}
 \end{column}
 \end{columns}
 \vspace{-2pt}
-\begin{exampleblock}{\scriptsize Síntese Quantitativa no Conjunto de Teste ($N_{\max}=16$, \texttt{Qwen2.5-1.5B-Instruct} em GPU RTX 3050)}
+\begin{exampleblock}{\scriptsize Resumo Online em GPU (\texttt{Qwen2.5-1.5B-Instruct} FP16, RTX 3050 6\,GB, $n=48$/base)}
 \tiny
 \centering
-\begin{tabular}{lcccccc}
+\begin{tabular}{lccccccc}
 \toprule
-\textbf{Método de Decodificação} & \textbf{GSM8K Acc (\%)} & \textbf{GSM8K Tokens/Q} & \textbf{Economia} & \textbf{MATH-500 Acc (\%)} & \textbf{MATH-500 Tokens/Q} & \textbf{ECE (GSM / MATH)} \\
+\textbf{Base} & \textbf{\texttt{one\_valid} Acc} & \textbf{\texttt{cons2} Acc} & \textbf{\texttt{one\_valid} Lat.} & \textbf{\texttt{cons2} Lat.} & \textbf{Razão Lat. (IC 95\%)} & \textbf{\texttt{sc4\_4x1} Acc / Lat.} & \textbf{VRAM} \\
 \midrule
-Greedy CoT ($N=1$) & 64,00\% & 178,4 & 95,0\% & 57,00\% & 261,4 & 17,86\% / 22,94\% \\
-Standard Self-Consistency (Aula 11) & 75,00\% & 3.537,4 & 0,0\% (Ref.) & 63,50\% & 4.726,2 & 20,33\% / 19,83\% \\
-Length-Filtered Vote (WU et al., 2026) & 80,00\% & 3.537,4 & 0,0\% (\textit{post-hoc}) & 70,50\% & 4.726,2 & 9,92\% / 15,94\% \\
-CaTS (HUANG et al., 2026) & 80,00\% & 2.409,2 & -31,9\% & 71,50\% & 3.285,3 & 13,46\% / 12,01\% \\
-\textbf{LC-SC (Proposto -- $N \times L$ Online)} & \textbf{85,00\%} & \textbf{1.098,3} & \textbf{-69,0\%} & \textbf{85,50\%} & \textbf{1.648,3} & \textbf{6,60\% / 8,19\%} \\
+GSM8K & \textbf{36/48 (75,0\%)} & 35/48 (72,9\%) & \textbf{15,21\,s} & 17,61\,s & \textbf{0,86 [0,80--0,93]} & 38/48 / 12,88\,s & 3004,8\,MiB \\
+MATH (excl.\ 500) & \textbf{14/48 (29,2\%)} & 14/48 (29,2\%) & \textbf{24,04\,s} & 25,98\,s & \textbf{0,93 [0,87--0,97]} & 11/48 / 14,04\,s & 3039,0\,MiB \\
 \bottomrule
 \end{tabular}
 \end{exampleblock}
 \end{frame}
 
 % ==============================================================================
-% SLIDE 4 / 4: CALIBRAÇÃO (ECE), ESTUDO DE ABLAÇÃO E CONCLUSÕES
+% SLIDE 4 / 4: SÍNTESE CRÍTICA, LIMITAÇÕES E CONCLUSÕES
 % ==============================================================================
-\begin{frame}{4. Calibração de Confiança (ECE), Estudo de Ablação e Conclusões}
+\begin{frame}{4. Conclusões, Limitações e Reprodutibilidade}
 \vspace{-4pt}
 \begin{columns}[T]
 \begin{column}{0.52\textwidth}
-\centering
-\includegraphics[width=0.99\linewidth]{../artigo_ieee/figures/fig4_calibration_reliability_and_ablation.pdf}
-\vspace{-4pt}
-{\tiny \textbf{Fig. 4:} (a) Diagrama de confiabilidade demonstrando correção da superconfiança de trilhas longas; (b) Estudo de ablação isolando os 3 mecanismos do LC-SC.}
+\begin{block}{\footnotesize Três Conclusões Empíricas Defensáveis}
+\scriptsize
+\begin{enumerate}
+    \item \textbf{Eficiência Média Comprovada em GPU:} A regra congelada \texttt{one\_valid} reduziu a latência média para \textbf{0,86x} (GSM8K) e \textbf{0,93x} (MATH) frente ao consenso em dois lotes ($p95$ do MATH: 31,91\,s vs 30,69\,s).
+    \item \textbf{Escassez de Sinal Intratrilha em Qwen2.5-1.5B:} A detecção tardia de \texttt{\textbackslash boxed\{\}} restringe a poda intratrilha; o ganho prático veio do controle \textbf{inter-lotes} e da geometria de loteamento (\texttt{sc4\_4x1} atingiu 12,88\,s / 14,04\,s com 4 perdas e 1 ganho no MATH).
+    \item \textbf{Rigor Estatístico:} No replay, a meta de margem $<2$\,p.p.\ (97,5\% unilateral) foi confirmada no \textbf{MATH (1,83\%, 0 perdas)}, mas não no GSM8K (5,04\%, 4 perdas / 1 ganho).
+\end{enumerate}
+\end{block}
 \end{column}
 \begin{column}{0.46\textwidth}
-\begin{block}{\footnotesize Conclusões e Resposta à Pergunta de Pesquisa}
+\begin{alertblock}{\footnotesize Limitações e Escopo Delimitado}
 \scriptsize
 \begin{itemize}
-    \item \textbf{Mitigação Comprovada do Overthinking:} O corte online guiado por entropia ($L$-Stopping) resgata \textbf{395 trilhas no GSM8K} e \textbf{399 no MATH-500} antes da \textit{over-correction} (HAO et al., 2026).
-    \item \textbf{Superioridade na Fronteira de Pareto:} Redução de \textbf{69,0\% (GSM8K)} e \textbf{65,1\% (MATH-500)} nos tokens com ganho de \textbf{+10,0 p.p.} e \textbf{+22,0 p.p.} sobre o SC clássico e \textbf{+5,0 p.p.} / \textbf{+14,0 p.p.} sobre o CaTS (HUANG et al., 2026).
-    \item \textbf{Calibração Superior:} Queda do ECE de 20,33\% para \textbf{6,60\%} (GSM8K) e de 19,83\% para \textbf{8,19\%} (MATH-500), com zero necessidade de retreinamento.
+    \item \textbf{Censura de 384 tokens no MATH:} \textbf{561/800} trilhas atingiram o teto sem EOS (\textbf{556} sem candidata válida; \textbf{123/200} pares iniciais \texttt{none}).
+    \item \textbf{Fases 1--2:} Mantidas apenas como simulação histórica ancorada, separadas das conclusões reais das Fases 4--5.
 \end{itemize}
-\end{block}
-\begin{exampleblock}{\footnotesize Reprodutibilidade e Código Aberto}
+\end{alertblock}
+\begin{exampleblock}{\footnotesize Repositório e Reprodutibilidade}
 \tiny
-\textbf{GitHub:} \url{https://github.com/kelvinbuss/ProjetoFinalRNAP_UnB2026}
+\textbf{GitHub:} \url{https://github.com/kelvinpaulino014-lgtm/lc-sc-reasoning-overthinking}\\
+\textbf{Política Congelada SHA-256:} \texttt{0956e681...68cf42} (\texttt{pytest} integral aprovado)
 \end{exampleblock}
 \end{column}
 \end{columns}

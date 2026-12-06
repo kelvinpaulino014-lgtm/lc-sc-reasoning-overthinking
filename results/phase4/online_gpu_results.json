@@ -13,7 +13,7 @@
         "avg_traces": 4.0,
         "avg_latency_sec": 20.92,
         "latency_ratio_vs_sc4_2x2": 1.0,
-        "ece_pct": 28.42,
+        "ece_pct": 12.79,
         "no_explicit_answer": 3,
         "capped_by_budget": 23
       },
@@ -27,7 +27,7 @@
         "avg_traces": 4.0,
         "avg_latency_sec": 11.46,
         "latency_ratio_vs_sc4_2x2": 0.548,
-        "ece_pct": 31.98,
+        "ece_pct": 16.06,
         "no_explicit_answer": 4,
         "capped_by_budget": 16
       },
@@ -41,7 +41,7 @@
         "avg_traces": 3.29,
         "avg_latency_sec": 17.71,
         "latency_ratio_vs_sc4_2x2": 0.847,
-        "ece_pct": 24.38,
+        "ece_pct": 10.83,
         "no_explicit_answer": 3,
         "capped_by_budget": 21
       },
@@ -55,7 +55,7 @@
         "avg_traces": 3.29,
         "avg_latency_sec": 17.9,
         "latency_ratio_vs_sc4_2x2": 0.856,
-        "ece_pct": 24.38,
+        "ece_pct": 10.83,
         "no_explicit_answer": 3,
         "capped_by_budget": 21
       },
@@ -69,7 +69,7 @@
         "avg_traces": 3.29,
         "avg_latency_sec": 17.94,
         "latency_ratio_vs_sc4_2x2": 0.858,
-        "ece_pct": 24.38,
+        "ece_pct": 10.83,
         "no_explicit_answer": 3,
         "capped_by_budget": 21
       }
@@ -85,7 +85,7 @@
         "avg_traces": 4.0,
         "avg_latency_sec": 24.28,
         "latency_ratio_vs_sc4_2x2": 1.0,
-        "ece_pct": 21.92,
+        "ece_pct": 15.67,
         "no_explicit_answer": 22,
         "capped_by_budget": 42
       },
@@ -99,7 +99,7 @@
         "avg_traces": 4.0,
         "avg_latency_sec": 13.28,
         "latency_ratio_vs_sc4_2x2": 0.547,
-        "ece_pct": 19.31,
+        "ece_pct": 8.9,
         "no_explicit_answer": 21,
         "capped_by_budget": 41
       },
@@ -113,7 +113,7 @@
         "avg_traces": 3.58,
         "avg_latency_sec": 21.96,
         "latency_ratio_vs_sc4_2x2": 0.904,
-        "ece_pct": 18.38,
+        "ece_pct": 12.13,
         "no_explicit_answer": 22,
         "capped_by_budget": 37
       },
@@ -127,7 +127,7 @@
         "avg_traces": 3.58,
         "avg_latency_sec": 22.22,
         "latency_ratio_vs_sc4_2x2": 0.915,
-        "ece_pct": 18.38,
+        "ece_pct": 12.13,
         "no_explicit_answer": 22,
         "capped_by_budget": 37
       },
@@ -141,7 +141,7 @@
         "avg_traces": 3.58,
         "avg_latency_sec": 22.28,
         "latency_ratio_vs_sc4_2x2": 0.917,
-        "ece_pct": 18.38,
+        "ece_pct": 12.13,
         "no_explicit_answer": 22,
         "capped_by_budget": 37
       }
@@ -157,7 +157,7 @@
         "avg_traces": 4.0,
         "avg_latency_sec": 22.6,
         "latency_ratio_vs_sc4_2x2": 1.0,
-        "ece_pct": 25.17,
+        "ece_pct": 11.1,
         "no_explicit_answer": 25,
         "capped_by_budget": 65
       },
@@ -171,7 +171,7 @@
         "avg_traces": 4.0,
         "avg_latency_sec": 12.37,
         "latency_ratio_vs_sc4_2x2": 0.547,
-        "ece_pct": 25.65,
+        "ece_pct": 12.35,
         "no_explicit_answer": 25,
         "capped_by_budget": 57
       },
@@ -185,7 +185,7 @@
         "avg_traces": 3.44,
         "avg_latency_sec": 19.84,
         "latency_ratio_vs_sc4_2x2": 0.878,
-        "ece_pct": 21.37,
+        "ece_pct": 7.83,
         "no_explicit_answer": 25,
         "capped_by_budget": 58
       },
@@ -199,7 +199,7 @@
         "avg_traces": 3.44,
         "avg_latency_sec": 20.06,
         "latency_ratio_vs_sc4_2x2": 0.888,
-        "ece_pct": 21.37,
+        "ece_pct": 7.83,
         "no_explicit_answer": 25,
         "capped_by_budget": 58
       },
@@ -213,7 +213,7 @@
         "avg_traces": 3.44,
         "avg_latency_sec": 20.11,
         "latency_ratio_vs_sc4_2x2": 0.89,
-        "ece_pct": 21.37,
+        "ece_pct": 7.83,
         "no_explicit_answer": 25,
         "capped_by_budget": 58
       }

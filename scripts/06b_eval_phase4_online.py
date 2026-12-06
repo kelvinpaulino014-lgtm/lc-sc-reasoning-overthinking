@@ -265,7 +265,7 @@ def main() -> None:
             acc_m, acc_lo, acc_hi = bootstrap_ci(sm["correct"].tolist(), n_boot=2000, seed=42)
             lat_m, lat_lo, lat_hi = bootstrap_ci(sm["elapsed_sec"].tolist(), n_boot=2000, seed=42)
             tok_m = float(sm["tokens"].mean())
-            ece_v = compute_ece(sm["correct"].values.astype(float), np.clip(sm["confidence"].values, 0.01, 0.99), n_bins=8)
+            ece_v = compute_ece(np.clip(sm["confidence"].values, 0.01, 0.99), sm["correct"].values.astype(float), n_bins=8)
             ds_out[m] = {
                 "n_questions": len(sm),
                 "accuracy_pct": round(acc_m * 100.0, 2),

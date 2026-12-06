@@ -1,0 +1,5 @@
+src/phase5_policy.py text eol=lf
+results/phase4/*.jsonl text eol=lf
+results/phase5/*.jsonl text eol=lf
+results/phase5/frozen_policy.json text eol=crlf
+results/phase5/frozen_policy.sha256 text eol=lf

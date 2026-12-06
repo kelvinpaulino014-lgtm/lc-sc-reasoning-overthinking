@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage[margin=2.0cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{unbblue}{RGB}{0,51,102}
+\definecolor{mutedgray}{RGB}{90,98,106}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{mutedgray}{UnB --- PPGI0034 (Redes Neurais e Aprendizado Profundo)}}
+\rhead{\small\textcolor{mutedgray}{Guia de Defesa Oral --- Projeto Individual 2}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{
+  \vspace{-1.0cm}
+  \textcolor{unbblue}{\textbf{Guia Completo de Defesa Oral e Estudo --- Projeto Individual 2}}\\
+  \large Controle Dinâmico de Orçamento ($N \times L$) em \texttt{Qwen2.5-1.5B-Instruct} (RTX~3050~6\,GB)\\
+  \normalsize \textcolor{mutedgray}{Fases 1--5, Roteiro Cronometrado (5 Minutos / 4 Slides) e Perguntas da Banca}
+}
+\author{
+  Kelvin Rafael Paulino Buss \\
+  \small Programa de Pós-Graduação em Informática (PPGI0034) --- Universidade de Brasília (UnB)
+}
+\date{06 de Dezembro de 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\section{Visão Geral Didática: O Que Foi Feito da Fase 1 à Fase 5}
+Tenha sempre clara a distinção honesta entre desenvolvimento exploratório (simulador) e evidência experimental real em GPU:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Fases 1 e 2 --- Simulador Ancorado (Desenvolvimento Exploratório):} Os 8.960 registros históricos (\texttt{traces\_*.parquet}) foram gerados por um simulador ancorado onde o gabarito determinava regimes e distratores. Métricas como 97,0\% / 94,5\% / 100\% AUC pertencem exclusivamente a esse simulador e aparecem nos entregáveis apenas como prototipagem histórica.
+  \item \textbf{Fase 3 --- Piloto de Integração (\texttt{GRU} de 1.490 parâmetros):} Política treinada sobre passos simulados e testada em piloto real com 10 questões/base em \texttt{Qwen/Qwen2.5-1.5B-Instruct} (70\% vs.\ 60\% GSM8K = +1 acerto; 40\% vs.\ 60\% MATH-500), motivando coleta real em domínio.
+  \item \textbf{Fase 4 --- Experimento Real em Domínio (416 questões, 1.664 continuações):} Coleta real em \texttt{Qwen/Qwen2.5-1.5B-Instruct} (FP16, RTX~3050~6\,GB, teto 384 tokens). Nas 768 continuações de \emph{holdout}, \textbf{todas} as trilhas com resposta válida só exibiram \texttt{\textbackslash boxed\{\}} a $\le 24$ tokens do fim (mediana = 0 tokens). Por isso, a GRU intratrilha economizou apenas $\sim$0,9 token frente ao \texttt{consensus2} (57,81\% replay; 55,21\% online).
+  \item \textbf{Fase 5 --- Controlador Inter-Lotes Congelado (560 questões inéditas deduplicadas):} Divisão estrita: 96 treino (48/base), 64 calibração (32/base) e 400 \emph{holdout} de replay (200/base) entre GSM8K e \texttt{MATH excl.\ MATH-500}, mais 96 questões online (48/base). Como \texttt{LogReg} e \texttt{MLP} ($\le 1.362$ params) ficaram inelegíveis pela escassez de eventos minoritários (1 recuperação / 0 danos elegíveis no treino novo), a regra discreta \texttt{one\_valid} foi congelada via SHA-256 (\texttt{0956e681...68cf42}).
+\end{enumerate}
+
+\section{Conceitos-Chave para Dominar na Arguição}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{\texttt{sc4\_2x2} vs.\ \texttt{sc4\_4x1}:} O \texttt{sc4\_2x2} gera 4 amostras em dois lotes sequenciais de 2 (referência pareada justa); o \texttt{sc4\_4x1} gera 4 de uma vez em paralelo (mais rápido: 12,88\,s / 14,04\,s, mas sem parada antecipada e com 4 perdas / 1 ganho no MATH online).
+  \item \textbf{\texttt{consensus2} vs.\ \texttt{one\_valid}:} O \texttt{consensus2} para após o 1º lote se duas válidas concordam; o \texttt{one\_valid} para sempre que não há discordância e existe ao menos uma resposta válida, só gerando o 2º lote em \texttt{disagree} ou \texttt{none}.
+  \item \textbf{Limite Binomial Unilateral (Clopper--Pearson 97,5\%):} No replay do MATH ($n=200$, 0 perdas), o limite conservador é \textbf{1,83\% $<$ 2,00\%} (critério de margem aprovado no MATH). No GSM8K (1 ganho / 4 perdas), o limite foi \textbf{5,04\% $>$ 2,00\%} (não atingiu a margem confirmatória).
+  \item \textbf{Censura de 384 tokens no MATH:} \textbf{561/800} trilhas atingiram o teto sem EOS (\textbf{556} sem candidata válida; \textbf{548} sem \texttt{\textbackslash boxed} literal; \textbf{123/200} pares iniciais \texttt{none}), delimitando o escopo ao orçamento de 384 tokens.
+\end{itemize}
+
+\section{Roteiro Cronometrado de Fala (5 Minutos --- 4 Slides)}
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Slide 1 (0:00--1:10):} Apresente o problema de orçamento $N \times L$ em \texttt{Qwen2.5-1.5B-Instruct} (RTX~3050~6\,GB), os 4 artigos base de ICLR~2026 (Wu, Huang, Hao, Feng) e a evolução honesta: simulador ancorado (Fases 1--2), piloto GRU (Fase 3) e dados reais em GPU com SHA-256 (Fases 4--5).
+  \item \textbf{Slide 2 (1:10--2:25):} Explique a descoberta da Fase 4 (\texttt{\textbackslash boxed\{\}} só nos últimos 24 tokens, mediana 0), justificando a mudança para controle inter-lotes na Fase 5 (560 questões inéditas). Explique que \texttt{LogReg} e \texttt{MLP} ficaram inelegíveis por escassez de eventos minoritários, levando ao congelamento de \texttt{one\_valid}.
+  \item \textbf{Slide 3 (2:25--3:55):} Mostre os números reais da Fase 5: no replay ($n=400$), MATH 63/200 (31,50\%, 0 perdas, $-$6,52\% tokens, limite 1,83\% $<$ 2 p.p.) e GSM8K 140/200 vs.\ 143/200 ($-$1,5 p.p., $-$15,21\% tokens, limite 5,04\%); no online GPU ($n=48$/base), \texttt{one\_valid} reduz latência para \textbf{0,86x} no GSM8K (15,21\,s vs.\ 17,61\,s; 36/48 vs.\ 35/48) e \textbf{0,93x} no MATH (24,04\,s vs.\ 25,98\,s; 14/48 vs.\ 14/48), contrastando com \texttt{sc4\_4x1} (12,88\,s / 14,04\,s).
+  \item \textbf{Slide 4 (3:55--5:00):} Feche com as três conclusões defensáveis (eficiência média 0,86x/0,93x; escassez de sinal intratrilha em Qwen2.5-1.5B; confirmação da margem de 2 p.p.\ no replay do MATH mas não no GSM8K) e a limitação de 384 tokens (561/800 no MATH).
+\end{itemize}
+
+\section{Perguntas Prováveis do Prof.\ Díbio e Respostas Prontas}
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Por que Fases 1--2 não são o resultado principal?} Porque eram um simulador ancorado no gabarito; por rigor científico, separamos da evidência real em GPU das Fases 4--5.
+  \item \textbf{Por que a GRU/MLP não venceu \texttt{one\_valid}?} Porque \texttt{\textbackslash boxed\{\}} só aparece no fim da cadeia em \texttt{Qwen2.5-1.5B-Instruct} e os eventos de recuperação no 2º lote foram raros demais para treinar cabeças parametrizadas elegíveis.
+  \item \textbf{Por que não usar apenas \texttt{sc4\_4x1} se ele é mais rápido?} Porque o lote único não permite parar cedo e teve saldo negativo no MATH online (11/48 vs.\ 14/48, 4 perdas e 1 ganho).
+  \item \textbf{Qual o impacto das 561/800 trilhas no teto de 384 tokens?} Delimita nossas conclusões ao orçamento de 384 tokens na RTX~3050~6\,GB; testar horizonte de 768 tokens é trabalho futuro.
+\end{enumerate}
+
+\end{document}
