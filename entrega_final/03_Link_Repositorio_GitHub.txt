@@ -30,20 +30,25 @@ Segue a entrega final do Projeto Individual 2 da disciplina PPGI0034
 em Tempo de Teste em Qwen2.5-1.5B-Instruct: Da Exploracao Intratrilha ao
 Controlador Inter-Lotes em GPU Local".
 
+Arquivos anexados da entrega:
+- 01_Artigo_IEEE_Projeto2_Kelvin_Buss.pdf (Artigo cientifico IEEE, 8 paginas)
+- 02_Relatorio_Uso_IA_Projeto2_Kelvin_Buss.pdf (Relatorio de uso de IA, 2 paginas)
+
 Repositorio publico completo no GitHub (codigo, scripts, testes,
-resultados auditados, artigo em LaTeX, relatorio de IA e slides):
+resultados auditados e fontes LaTeX):
 https://github.com/kelvinpaulino014-lgtm/lc-sc-reasoning-overthinking
 
 Principais pastas no repositorio:
-- entrega_final/: Artigo IEEE (8 paginas), Relatorio de Uso de IA (2 paginas),
-  Apresentacao Beamer (4 slides) e este arquivo de acesso.
+- entrega_final/: Artigo IEEE (8 paginas), Relatorio de Uso de IA (2 paginas)
+  e este documento de acesso ao repositorio.
 - fase_5/: Codigo-fonte LaTeX do artigo, documentacao e figuras da Fase 5.
 - src/, scripts/, tests/: Implementacao em PyTorch, pipelines das Fases 1-5
   e suite de testes automatizados (pytest tests/ -v).
 - results/phase5/: Politica congelada (frozen_policy.json, SHA-256
   0956e681119555e72e3ba79c46d1b5ecf5762be1343e2e3014bfd3c81f68cf42),
   replay_summary.json e online_analysis.json.
-- documentos_referencia_entrega/: Guia de defesa oral e historico consolidado.
+- documentos_referencia_entrega/: Roteiro de fala para apresentacao oral,
+  historico consolidado e pareceres de auditoria.
 
 Atenciosamente,
 Kelvin Rafael Paulino Buss

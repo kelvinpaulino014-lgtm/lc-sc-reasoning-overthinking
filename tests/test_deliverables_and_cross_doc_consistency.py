@@ -61,16 +61,22 @@ class TestDeliverablesAndCrossDocConsistency(unittest.TestCase):
         1. Etapa 1 (04/11/2026): exata 1 página
         2. Artigo Final IEEE (`entrega_final/01_Artigo_IEEE_Projeto2_Kelvin_Buss.pdf`): 6 a 8 páginas
         3. Relatório de Uso de IA (`entrega_final/02_Relatorio_Uso_IA_Projeto2_Kelvin_Buss.pdf`): exatas 2 páginas
-        4. Apresentação Oral (`entrega_final/03_Apresentacao_Slides_Projeto2_Kelvin_Buss.pdf`): exatos 4 slides
+        4. Folha do Repositório GitHub (`entrega_final/03_Link_Repositorio_GitHub.pdf`): exata 1 página
+        5. Slides locais não enviados (`apresentacao/slides_projeto2.pdf`): exatos 4 slides
         """
         etapa1_pdf = PROJECT_ROOT / "entrega_etapa1_04nov" / "proposta_projeto2_04nov_Kelvin_Buss.pdf"
         artigo_final_pdf = PROJECT_ROOT / "entrega_final" / "01_Artigo_IEEE_Projeto2_Kelvin_Buss.pdf"
         relatorio_final_pdf = PROJECT_ROOT / "entrega_final" / "02_Relatorio_Uso_IA_Projeto2_Kelvin_Buss.pdf"
-        slides_final_pdf = PROJECT_ROOT / "entrega_final" / "03_Apresentacao_Slides_Projeto2_Kelvin_Buss.pdf"
+        link_github_pdf = PROJECT_ROOT / "entrega_final" / "03_Link_Repositorio_GitHub.pdf"
+        slides_entrega_removed = PROJECT_ROOT / "entrega_final" / "03_Apresentacao_Slides_Projeto2_Kelvin_Buss.pdf"
         relatorio_ia_pdf = PROJECT_ROOT / "relatorio_ia" / "relatorio_ia.pdf"
         slides_pdf = PROJECT_ROOT / "apresentacao" / "slides_projeto2.pdf"
 
-        for p in (etapa1_pdf, artigo_final_pdf, relatorio_final_pdf, slides_final_pdf, relatorio_ia_pdf, slides_pdf):
+        self.assertFalse(
+            slides_entrega_removed.exists(),
+            "Slides não devem constar na pasta de envio `entrega_final/`",
+        )
+        for p in (etapa1_pdf, artigo_final_pdf, relatorio_final_pdf, link_github_pdf, relatorio_ia_pdf, slides_pdf):
             self.assertTrue(p.exists(), f"PDF obrigatório ausente: {p}")
             self.assertGreater(p.stat().st_size, 15_000, f"PDF {p.name} parece vazio ou corrompido")
 
@@ -78,9 +84,9 @@ class TestDeliverablesAndCrossDocConsistency(unittest.TestCase):
         artigo_pages = count_pdf_pages(artigo_final_pdf)
         self.assertEqual(artigo_pages, 8, f"O artigo IEEE final deve ter EXATAS 8 páginas (atual: {artigo_pages})")
         self.assertEqual(count_pdf_pages(relatorio_final_pdf), 2, "O Relatório de IA final deve ter EXATAS 2 páginas")
+        self.assertEqual(count_pdf_pages(link_github_pdf), 1, "A folha do link do GitHub deve ter EXATA 1 página")
         self.assertEqual(count_pdf_pages(relatorio_ia_pdf), 2, "O Relatório de IA deve ter EXATAS 2 páginas")
-        self.assertEqual(count_pdf_pages(slides_final_pdf), 4, "A apresentação final deve ter EXATOS 4 slides")
-        self.assertEqual(count_pdf_pages(slides_pdf), 4, "A apresentação deve ter EXATOS 4 slides")
+        self.assertEqual(count_pdf_pages(slides_pdf), 4, "A apresentação local deve ter EXATOS 4 slides")
 
     def test_figures_exist_and_300dpi_dimensions(self) -> None:
         """Verifica se as figuras vetoriais e 300 DPI existem em results/figures, artigo_ieee/figures e fase_5."""
