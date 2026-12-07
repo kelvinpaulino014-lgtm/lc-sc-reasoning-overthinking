@@ -1,0 +1,50 @@
+https://github.com/kelvinpaulino014-lgtm/lc-sc-reasoning-overthinking
+
+========================================================================
+REPOSITORIO OFICIAL NO GITHUB - PROJETO INDIVIDUAL 2 (PPGI0034 / UnB)
+========================================================================
+
+Titulo:
+Controle de Orcamento em Tempo de Teste em Qwen2.5-1.5B-Instruct:
+Da Exploracao Intratrilha ao Controlador Inter-Lotes em GPU Local
+
+Aluno: Kelvin Rafael Paulino Buss (kelvin.buss@aluno.unb.br)
+Programa: CIC / PPGI / PPMEC - Universidade de Brasilia (UnB)
+Disciplina: PPGI0034 - Redes Neurais e Aprendizado Profundo (2026/2)
+Professor: Prof. Dr. Dibio Leandro Borges
+
+Link publico (branch main):
+https://github.com/kelvinpaulino014-lgtm/lc-sc-reasoning-overthinking
+
+Clone via Git:
+git clone https://github.com/kelvinpaulino014-lgtm/lc-sc-reasoning-overthinking.git
+
+------------------------------------------------------------------------
+MENSAGEM PRONTA PARA E-MAIL / CAMPO DE TEXTO NO APRENDER 3
+------------------------------------------------------------------------
+
+Prezado Prof. Dr. Dibio Leandro Borges,
+
+Segue a entrega final do Projeto Individual 2 da disciplina PPGI0034
+(Redes Neurais e Aprendizado Profundo), intitulada "Controle de Orcamento
+em Tempo de Teste em Qwen2.5-1.5B-Instruct: Da Exploracao Intratrilha ao
+Controlador Inter-Lotes em GPU Local".
+
+Repositorio publico completo no GitHub (codigo, scripts, testes,
+resultados auditados, artigo em LaTeX, relatorio de IA e slides):
+https://github.com/kelvinpaulino014-lgtm/lc-sc-reasoning-overthinking
+
+Principais pastas no repositorio:
+- entrega_final/: Artigo IEEE (8 paginas), Relatorio de Uso de IA (2 paginas),
+  Apresentacao Beamer (4 slides) e este arquivo de acesso.
+- fase_5/: Codigo-fonte LaTeX do artigo, documentacao e figuras da Fase 5.
+- src/, scripts/, tests/: Implementacao em PyTorch, pipelines das Fases 1-5
+  e suite de testes automatizados (pytest tests/ -v).
+- results/phase5/: Politica congelada (frozen_policy.json, SHA-256
+  0956e681119555e72e3ba79c46d1b5ecf5762be1343e2e3014bfd3c81f68cf42),
+  replay_summary.json e online_analysis.json.
+- documentos_referencia_entrega/: Guia de defesa oral e historico consolidado.
+
+Atenciosamente,
+Kelvin Rafael Paulino Buss
+kelvin.buss@aluno.unb.br

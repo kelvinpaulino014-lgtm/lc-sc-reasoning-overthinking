@@ -1,0 +1,111 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage[margin=1.8cm,top=1.7cm,bottom=1.7cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=unbblue,urlcolor=unbblue]{hyperref}
+
+\definecolor{unbblue}{RGB}{0,51,102}
+\definecolor{unbgreen}{RGB}{0,102,51}
+\definecolor{boxbg}{RGB}{244,247,251}
+\definecolor{mutedgray}{RGB}{90,98,106}
+
+\setlist[itemize]{leftmargin=*, noitemsep, topsep=2pt, partopsep=0pt, parsep=1pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textcolor{mutedgray}{UnB --- PPGI0034 (Redes Neurais e Aprendizado Profundo, 2026/2)}}
+\rhead{\footnotesize\textcolor{mutedgray}{Projeto Individual 2 --- Repositório Oficial}}
+\cfoot{\footnotesize\textcolor{mutedgray}{Entrega Final --- Aprender 3}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\vspace*{-0.4cm}
+\begin{center}
+  {\Large\bfseries\textcolor{unbblue}{Acesso ao Repositório Oficial no GitHub --- Projeto Individual 2}}\\[0.22cm]
+  {\normalsize\textbf{Controle de Orçamento em Tempo de Teste em \texttt{Qwen2.5-1.5B-Instruct}:\\
+  Da Exploração Intratrilha ao Controlador Inter-Lotes em GPU Local}}
+\end{center}
+
+\vspace{0.18cm}
+\noindent
+\fcolorbox{unbblue}{boxbg}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+    \vspace{0.1cm}
+    \textbf{\textcolor{unbblue}{Link Direto (Repositório Público --- Branch \texttt{main}):}}\\[0.1cm]
+    {\large\url{https://github.com/kelvinpaulino014-lgtm/lc-sc-reasoning-overthinking}}\\[0.14cm]
+    {\small\textbf{\textcolor{mutedgray}{Clone via Git:}}}
+    {\footnotesize\texttt{git clone https://github.com/kelvinpaulino014-lgtm/lc-sc-reasoning-overthinking.git}}
+    \vspace{0.08cm}
+  }%
+}
+
+\vspace{0.22cm}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+  \toprule
+  \textbf{Aluno} & Kelvin Rafael Paulino Buss (\texttt{kelvin.buss@aluno.unb.br}) \\
+  \textbf{Programa / Vínculo} & CIC / PPGI / PPMEC --- Universidade de Brasília (UnB) \\
+  \textbf{Disciplina / Docente} & PPGI0034 (Redes Neurais e Aprendizado Profundo) --- Prof.\ Dr.\ Díbio Leandro Borges \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{0.26cm}
+\noindent\textbf{\textcolor{unbblue}{1. Arquivos Oficiais da Entrega (\texttt{entrega\_final/})}}
+\vspace{0.08cm}
+
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\footnotesize}l>{\raggedright\arraybackslash\small}X@{}}
+  \toprule
+  \textbf{\normalsize Arquivo} & \textbf{\normalsize Descrição} \\
+  \midrule
+  \texttt{01\_Artigo\_IEEE\_Projeto2\_Kelvin\_Buss.pdf} & Artigo científico IEEE duas colunas (8 páginas, citações ABNT, 6 referências verificadas). \\
+  \texttt{02\_Relatorio\_Uso\_IA\_Projeto2\_Kelvin\_Buss.pdf} & Relatório oficial de uso de IA (2 páginas exatas). \\
+  \texttt{03\_Apresentacao\_Slides\_Projeto2\_Kelvin\_Buss.pdf} & Apresentação oral em Beamer (4 slides para defesa de 5 minutos). \\
+  \texttt{04\_Link\_Repositorio\_GitHub.\{pdf,txt\}} & Folha de acesso e mensagem pronta com link público do GitHub para anexo no Aprender~3. \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{0.26cm}
+\noindent\textbf{\textcolor{unbblue}{2. Mapa do Repositório e Artefatos Auditados}}
+\vspace{0.08cm}
+
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\footnotesize}l>{\raggedright\arraybackslash\small}X@{}}
+  \toprule
+  \textbf{\normalsize Diretório / Arquivo} & \textbf{\normalsize Conteúdo Principal} \\
+  \midrule
+  \href{https://github.com/kelvinpaulino014-lgtm/lc-sc-reasoning-overthinking/tree/main/src}{\texttt{src/}} & Núcleo algorítmico em Python/PyTorch (métricas, controladores, avaliadores e utilitários). \\
+  \href{https://github.com/kelvinpaulino014-lgtm/lc-sc-reasoning-overthinking/tree/main/scripts}{\texttt{scripts/}} & Pipelines das Fases 1--5 (\texttt{01\_prepare\_datasets.py} até \texttt{11\_run\_phase5.py}). \\
+  \href{https://github.com/kelvinpaulino014-lgtm/lc-sc-reasoning-overthinking/tree/main/tests}{\texttt{tests/}} & Suíte automatizada (\texttt{pytest}) validando métricas, zero vazamento, invariantes e entregas. \\
+  \href{https://github.com/kelvinpaulino014-lgtm/lc-sc-reasoning-overthinking/tree/main/fase_5}{\texttt{fase\_5/}} & Fontes LaTeX (\texttt{artigo\_fase5\_ieee/}), documentação técnica e figuras da Fase~5. \\
+  \href{https://github.com/kelvinpaulino014-lgtm/lc-sc-reasoning-overthinking/tree/main/results/phase5}{\texttt{results/phase5/}} & Política congelada (\texttt{frozen\_policy.json}), \texttt{replay\_summary.json} e \texttt{online\_analysis.json}. \\
+  \href{https://github.com/kelvinpaulino014-lgtm/lc-sc-reasoning-overthinking/tree/main/documentos_referencia_entrega}{\texttt{documentos\_referencia\_entrega/}} & Guia de defesa oral, histórico das Fases 1--5, resultados da Fase~5 e pareceres de auditoria. \\
+  \href{https://github.com/kelvinpaulino014-lgtm/lc-sc-reasoning-overthinking/tree/main/docs}{\texttt{docs/}} & Relatórios detalhados de evolução e revisão científica (\texttt{15\_Parecer\_Revisao\_Codex.md}). \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{0.25cm}
+\noindent\textbf{\textcolor{unbblue}{3. Verificação Rápida de Integridade e Reprodutibilidade}}
+\vspace{0.05cm}
+
+\begin{itemize}
+  \item \textbf{Política congelada (\texttt{results/phase5/frozen\_policy.json}) --- SHA-256:}\\
+        {\footnotesize\texttt{0956e681119555e72e3ba79c46d1b5ecf5762be1343e2e3014bfd3c81f68cf42}}
+  \item \textbf{Execução da suíte de testes automatizados (após clonar o repositório):}\\
+        {\footnotesize\texttt{pytest tests/ -v}} \quad (ou no ambiente Windows configurado: \texttt{.\textbackslash .venv\textbackslash Scripts\textbackslash pytest.exe tests/ -v})
+  \item \textbf{Observação para reprodução no Windows:} o repositório inclui \texttt{.gitattributes} configurando finais de linha \texttt{LF} para arquivos de dados/política protegidos por SHA-256.
+\end{itemize}
+
+\end{document}
